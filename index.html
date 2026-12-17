@@ -40,7 +40,7 @@
       min-height: 100vh;
       background: var(--bg-cream);
       position: relative;
-      padding-bottom: 84px;
+      padding-bottom: 86px;
       box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
       overflow-x: hidden;
       display: none;
@@ -117,15 +117,15 @@
       padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;
       position: sticky; top: 0; z-index: 10;
     }
-    .admin-body { padding: 16px; max-width: 720px; width: 100%; margin: 0 auto; }
+    .admin-body { padding: 16px; max-width: 760px; width: 100%; margin: 0 auto; }
     .admin-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
     .a-stat { background: #fff; padding: 14px; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center; }
     .a-stat-num { font-size: 20px; font-weight: 900; color: var(--brand-red); }
     .a-stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-    .a-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .a-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
     .a-tab {
-      flex: 1; padding: 10px; border: none; border-radius: 12px; background: #e5e7eb;
-      font-weight: 800; font-size: 13px; cursor: pointer;
+      padding: 10px 6px; border: none; border-radius: 12px; background: #e5e7eb;
+      font-weight: 800; font-size: 12px; cursor: pointer;
     }
     .a-tab.active { background: var(--brand-red); color: #fff; }
     .req-card {
@@ -137,15 +137,16 @@
     .req-actions { display: flex; gap: 8px; margin-top: 10px; }
     .btn-approve { flex: 1; padding: 8px; border: none; border-radius: 10px; background: #16a34a; color: #fff; font-weight: 700; cursor: pointer; }
     .btn-reject { flex: 1; padding: 8px; border: none; border-radius: 10px; background: #dc2626; color: #fff; font-weight: 700; cursor: pointer; }
+    .btn-edit-sm { padding: 6px 10px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
 
     /* ================= MODALS ================= */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.55); backdrop-filter: blur(5px);
-      display: none; align-items: center; justify-content: center; z-index: 6000; padding: 20px;
+      display: none; align-items: center; justify-content: center; z-index: 6000; padding: 20px; overflow-y: auto;
     }
     .modal-overlay.show { display: flex; }
     .modal-card {
-      width: 100%; max-width: 360px; background: #fffaf3; border-radius: 26px; padding: 24px 20px 20px;
+      width: 100%; max-width: 370px; background: #fffaf3; border-radius: 26px; padding: 24px 20px 20px;
       text-align: center; position: relative; border: 1px solid #ffe0c2;
     }
     .modal-close-x {
@@ -159,7 +160,7 @@
     .tg-btn.primary { background: linear-gradient(90deg, #c91d1d, #ff4d00); color: #fff; }
     .tg-btn.secondary { background: linear-gradient(90deg, #f5b727, #ffd966); color: #2b1d00; }
     .tg-icon { width: 28px; height: 28px; border-radius: 50%; background: #229ed9; color: #fff; display: inline-flex; align-items: center; justify-content: center; margin-right: 8px; }
-    .modal-close-btn { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid #e7d8c9; background: #fff; font-weight: 700; cursor: pointer; }
+    .modal-close-btn { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid #e7d8c9; background: #fff; font-weight: 700; cursor: pointer; margin-top: 6px; }
 
     /* ================= HEADER ================= */
     .top-header { padding: 12px 16px 8px; display: flex; align-items: center; justify-content: space-between; }
@@ -248,7 +249,7 @@
     .lvl-pct { font-size: 22px; font-weight: 900; color: var(--brand-red); margin: 4px 0; }
     .lvl-desc { font-size: 10px; color: var(--text-muted); }
 
-    /* ================= PROFILE PAGE (EXACT SCREENSHOT STYLE) ================= */
+    /* ================= PROFILE PAGE ================= */
     .prof-banner {
       background: linear-gradient(135deg, #991b1b 0%, #dc2626 60%, #ea580c 100%);
       color: #fff; border-radius: 22px; padding: 18px; margin-bottom: 12px;
@@ -305,7 +306,7 @@
       background: #fff; color: var(--brand-red); font-size: 14px; font-weight: 800; cursor: pointer; margin-bottom: 12px;
     }
 
-    /* ================= DEPOSIT & WITHDRAW SUB-PAGES ================= */
+    /* ================= DEPOSIT, WITHDRAW, GIFT CODE & HISTORY ================= */
     .sub-header { display: flex; justify-content: space-between; align-items: center; padding: 6px 0 12px; }
     .back-btn { background: #fff; border: 1px solid var(--border-soft); border-radius: 10px; padding: 6px 12px; font-weight: 800; cursor: pointer; }
     .teal-card {
@@ -330,7 +331,13 @@
     .m-card.active.nagad { border-color: var(--nagad); background: #fff8eb; color: #b45309; }
     .m-card.active.bkash { border-color: var(--bkash); background: #fff0f6; color: var(--bkash); }
 
-    /* Floating Live Chat */
+    .hist-box { background: #fff; border: 1px solid var(--border-soft); border-radius: 16px; padding: 12px; margin-top: 14px; }
+    .hist-item { padding: 8px 0; border-bottom: 1px solid #f3f4f6; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .hist-item:last-child { border-bottom: none; }
+    .st-pending { color: #d97706; font-weight: 800; }
+    .st-approved { color: #16a34a; font-weight: 800; }
+    .st-rejected { color: #dc2626; font-weight: 800; }
+
     .live-chat-btn {
       position: fixed; right: max(16px, calc(50% - 204px)); bottom: 82px;
       background: linear-gradient(90deg, var(--brand-red), var(--brand-orange));
@@ -369,7 +376,7 @@
     <div class="splash-card">
       <div class="splash-logo">KTM</div>
       <div class="splash-badge">Premium Rewards, Better Experience</div>
-      <div class="splash-status" id="splash-status">Loading KTM platform...</div>
+      <div class="splash-status">Loading KTM platform...</div>
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
       <div class="splash-percent" id="splash-percent">0%</div>
     </div>
@@ -430,14 +437,18 @@
     </div>
     <div class="admin-body">
       <div class="admin-stats">
-        <div class="a-stat"><div class="a-stat-num" id="adm-users-cnt">0</div><div class="a-stat-lbl">Total Users</div></div>
+        <div class="a-stat"><div class="a-stat-num" id="adm-users-cnt">0</div><div class="a-stat-lbl">Total Members</div></div>
         <div class="a-stat"><div class="a-stat-num" id="adm-dep-cnt">0</div><div class="a-stat-lbl">Deposit Req</div></div>
         <div class="a-stat"><div class="a-stat-num" id="adm-wd-cnt">0</div><div class="a-stat-lbl">Withdraw Req</div></div>
       </div>
+
       <div class="a-tabs">
-        <button class="a-tab active" id="a-tab-dep" onclick="switchAdminTab('dep')">Deposit Requests</button>
-        <button class="a-tab" id="a-tab-wd" onclick="switchAdminTab('wd')">Withdraw Requests</button>
+        <button class="a-tab active" id="a-tab-dep" onclick="switchAdminTab('dep')">Deposit Req</button>
+        <button class="a-tab" id="a-tab-wd" onclick="switchAdminTab('wd')">Withdraw Req</button>
+        <button class="a-tab" id="a-tab-users" onclick="switchAdminTab('users')">Members</button>
+        <button class="a-tab" id="a-tab-gift" onclick="switchAdminTab('gift')">Gift Codes</button>
       </div>
+
       <div id="admin-list"></div>
     </div>
   </div>
@@ -461,7 +472,31 @@
     </div>
   </div>
 
-  <!-- 5. MAIN APP SHELL -->
+  <!-- 5. CHANGE PASSWORD MODAL (3 INPUTS) -->
+  <div id="pass-modal" class="modal-overlay">
+    <div class="modal-card" style="text-align:left;">
+      <button class="modal-close-x" onclick="closePassModal()">&times;</button>
+      <div style="font-size:18px; font-weight:900; margin-bottom:12px; text-align:center;">Change Password</div>
+      <form onsubmit="handleChangePassword(event)">
+        <div class="form-group">
+          <label class="form-label">Previous Password (আগের পাসওয়ার্ড)</label>
+          <input type="password" id="old-pass-inp" class="form-input" placeholder="Enter old password" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">New Password (নতুন পাসওয়ার্ড)</label>
+          <input type="password" id="new-pass-inp" class="form-input" placeholder="Enter new password" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm New Password (নিশ্চিত করুন)</label>
+          <input type="password" id="confirm-pass-inp" class="form-input" placeholder="Re-enter new password" required />
+        </div>
+        <button type="submit" class="btn-main">Update Password</button>
+      </form>
+      <button class="modal-close-btn" onclick="closePassModal()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- 6. MAIN APP SHELL -->
   <div class="app-shell" id="main-app">
     <header class="top-header">
       <div class="brand-pill"><span class="brand-text">KTM</span><span class="vip-tag">V0</span></div>
@@ -485,7 +520,7 @@
     <!-- HOME TAB -->
     <main id="tab-home" class="tab-page active">
       <div class="hero-card">
-        <div class="hero-lbl" data-en="KTM Main Wallet Balance" data-bn="KTM মেইন ওয়ালেট ব্যালেন্স">KTM Main Wallet Balance</div>
+        <div class="hero-lbl">KTM Main Wallet Balance</div>
         <div class="hero-amt" id="home-bal">৳160.00</div>
         <div class="hero-sub" id="home-sub">Cash Balance: ৳0 • Promo: ৳160</div>
         <div class="hero-stats">
@@ -498,7 +533,7 @@
       <div class="quick-grid">
         <div class="q-btn" onclick="switchTab('deposit')"><div class="q-icon">💳</div><div class="q-lbl">Deposit</div></div>
         <div class="q-btn" onclick="switchTab('withdraw')"><div class="q-icon">💸</div><div class="q-lbl">Withdraw</div></div>
-        <div class="q-btn" onclick="showToast('No gift code active')"><div class="q-icon">🎁</div><div class="q-lbl">Gift Code</div></div>
+        <div class="q-btn" onclick="switchTab('gift')"><div class="q-icon">🎁</div><div class="q-lbl">Gift Code</div></div>
         <div class="q-btn" onclick="switchTab('product')"><div class="q-icon">👑</div><div class="q-lbl">VIP Panel</div></div>
       </div>
 
@@ -552,8 +587,8 @@
         <div class="prof-top">
           <div class="prof-vip-box">👑<span>VIP 0</span></div>
           <div>
-            <div class="prof-name"><span id="prof-username">ROBIUL</span> <span class="prof-vip-chip">VIP 0</span></div>
-            <div class="uid-pill" onclick="copyUid()">UID | <span id="prof-uid">ktm_u_101</span> 📋</div>
+            <div class="prof-name"><span id="prof-username">USER</span> <span class="prof-vip-chip">VIP 0</span></div>
+            <div class="uid-pill" onclick="copyUid()">UID | <span id="prof-uid">ktm_1000</span> 📋</div>
             <div style="font-size:10px; opacity:0.85; margin-top:4px;" id="prof-last-login">Last login: Today</div>
           </div>
         </div>
@@ -576,29 +611,29 @@
       <div class="wd-banner" onclick="switchTab('withdraw')">
         <div>
           <div style="font-size:14px; font-weight:800;">🛡️ Withdrawable</div>
-          <div style="font-size:11px; color:#6b7280;">Ref Code: <b id="prof-ref-code">KTM1001</b></div>
+          <div style="font-size:11px; color:#6b7280;">Ref Code: <b id="prof-ref-code">KTM1000</b></div>
         </div>
         <div style="background:var(--brand-red); color:#fff; padding:5px 12px; border-radius:999px; font-size:12px; font-weight:800;" id="prof-wd-bal">৳0.00 ›</div>
       </div>
 
       <div class="two-col-menu">
         <div class="tm-card" onclick="switchTab('product')"><div class="tm-icon">👑</div><div><div class="tm-title">VIP Products</div><div class="tm-sub">KTM bike plans</div></div></div>
-        <div class="tm-card" onclick="showToast('All transactions synced')"><div class="tm-icon">📄</div><div><div class="tm-title">Transaction</div><div class="tm-sub">My history</div></div></div>
+        <div class="tm-card" onclick="switchTab('deposit')"><div class="tm-icon">📄</div><div><div class="tm-title">Transaction</div><div class="tm-sub">My history</div></div></div>
         <div class="tm-card" onclick="switchTab('deposit')"><div class="tm-icon">💳</div><div><div class="tm-title">Deposit</div><div class="tm-sub">Nagad recharge</div></div></div>
         <div class="tm-card" onclick="switchTab('withdraw')"><div class="tm-icon">💸</div><div><div class="tm-title">Withdraw</div><div class="tm-sub">Cash out</div></div></div>
       </div>
 
       <div class="list-card">
         <div class="list-row" onclick="showToast('1 new announcement')"><span>🔔 Notification</span><span class="badge-new">1 new ›</span></div>
-        <div class="list-row" onclick="showToast('No gifts available')"><span>🎁 Gifts</span><span>›</span></div>
-        <div class="list-row" onclick="showToast('Password change option')"><span>🔑 Change Password</span><span>›</span></div>
+        <div class="list-row" onclick="switchTab('gift')"><span>🎁 Gifts</span><span>›</span></div>
+        <div class="list-row" onclick="openPassModal()"><span>🔑 Change Password</span><span>›</span></div>
         <div class="list-row" onclick="setLang(currentLang==='en'?'bn':'en')"><span>🌐 Language</span><span id="prof-lang-lbl">English ›</span></div>
       </div>
 
       <div class="service-grid-card">
         <div style="font-size:14px; font-weight:800;">Service center</div>
         <div class="sg-grid">
-          <div class="sg-item" onclick="showToast('Settings')"><div class="sg-icon">⚙️</div><div class="sg-lbl">Settings</div></div>
+          <div class="sg-item" onclick="openPassModal()"><div class="sg-icon">⚙️</div><div class="sg-lbl">Settings</div></div>
           <div class="sg-item" onclick="openTgModal()"><div class="sg-icon">🎧</div><div class="sg-lbl">Live Chat</div></div>
           <div class="sg-item" onclick="openTgModal()"><div class="sg-icon">✈</div><div class="sg-lbl">Announcement</div></div>
           <div class="sg-item" onclick="openTgModal()"><div class="sg-icon">📞</div><div class="sg-lbl">Customer Svc</div></div>
@@ -610,7 +645,7 @@
       <button class="logout-btn" onclick="logoutAll()">🚪 Log out</button>
     </section>
 
-    <!-- DEPOSIT SUB-PAGE (ONLY NAGAD: 01773170184) -->
+    <!-- DEPOSIT SUB-PAGE (NAGAD ONLY: 01773170184, MIN 600) -->
     <section id="tab-deposit" class="tab-page">
       <div class="sub-header">
         <button class="back-btn" onclick="switchTab('profile')">‹ Back</button>
@@ -627,7 +662,7 @@
       <div class="copy-box">
         <div>
           <div style="font-size:11px; color:#6b7280;">Send Money Number (Nagad)</div>
-          <div style="font-size:18px; font-weight:900;" id="nagad-num">01773170184</div>
+          <div style="font-size:18px; font-weight:900;">01773170184</div>
         </div>
         <button class="back-btn" onclick="copyText('01773170184', 'Nagad number copied!')">Copy</button>
       </div>
@@ -645,7 +680,7 @@
       <form onsubmit="submitDeposit(event)">
         <div class="form-group">
           <label class="form-label">Amount (BDT ৳)</label>
-          <input type="number" id="dep-amount" class="form-input" placeholder="Enter amount (min 400)" min="400" required />
+          <input type="number" id="dep-amount" class="form-input" placeholder="Enter amount (min 600)" min="600" required />
         </div>
         <div class="form-group">
           <label class="form-label">Transaction ID (TrxID)</label>
@@ -653,6 +688,11 @@
         </div>
         <button type="submit" class="btn-main">Submit Deposit Request</button>
       </form>
+
+      <div class="hist-box">
+        <div style="font-weight:800; font-size:13px; margin-bottom:8px;">My Deposit History</div>
+        <div id="user-dep-history"><div style="font-size:12px; color:#6b7280;">No deposit history yet.</div></div>
+      </div>
     </section>
 
     <!-- WITHDRAW SUB-PAGE -->
@@ -692,6 +732,42 @@
         </div>
         <button type="submit" class="btn-main">Submit Withdraw Request</button>
       </form>
+
+      <div class="hist-box">
+        <div style="font-weight:800; font-size:13px; margin-bottom:8px;">My Withdraw History</div>
+        <div id="user-wd-history"><div style="font-size:12px; color:#6b7280;">No withdraw history yet.</div></div>
+      </div>
+    </section>
+
+    <!-- GIFT CODE PAGE (20 USERS PER DAY LIMIT) -->
+    <section id="tab-gift" class="tab-page">
+      <div class="sub-header">
+        <button class="back-btn" onclick="switchTab('home')">‹ Back</button>
+        <div style="font-weight:900;">Gift Code</div>
+        <div style="font-size:11px; color:var(--brand-red); font-weight:700;">20/Day Limit</div>
+      </div>
+
+      <div class="hero-card" style="text-align:center;">
+        <div style="font-size:12px; opacity:0.9;">KTM PROMO BONUS</div>
+        <div style="font-size:20px; font-weight:900; margin-top:4px;">Redeem Official Gift Codes</div>
+        <div style="font-size:11px; opacity:0.88; margin-top:4px;">First 20 users per day get instant balance!</div>
+      </div>
+
+      <div class="prof-bal-card">
+        <div style="font-size:15px; font-weight:800; margin-bottom:4px;">🎁 Redeem Gift Code</div>
+        <div style="font-size:12px; color:#6b7280; margin-bottom:12px;">Enter an active code created by KTM Admin</div>
+        <form onsubmit="handleRedeemGift(event)">
+          <div class="form-group">
+            <input type="text" id="gift-code-inp" class="form-input" placeholder="ENTER CODE (E.G. KTM20)" style="text-transform:uppercase; font-weight:800;" required />
+          </div>
+          <button type="submit" class="btn-main">Redeem Gift Code</button>
+        </form>
+      </div>
+
+      <div class="hist-box">
+        <div style="font-weight:800; font-size:13px; margin-bottom:8px;">Redemption History</div>
+        <div id="gift-history-list"><div style="font-size:12px; color:#6b7280;">You have not redeemed any gift codes yet.</div></div>
+      </div>
     </section>
 
     <a href="https://t.me/+ELOA-j2Yen80Mjhl" target="_blank" class="live-chat-btn">🎧 Live Chat</a>
@@ -723,11 +799,22 @@
     let wdMethod = 'Nagad';
     let currentAdminTab = 'dep';
 
-    function getDB() {
-      return JSON.parse(localStorage.getItem('ktm_db_v1') || JSON.stringify({ users: [], deposits: [], withdraws: [] }));
+    function todayKey() {
+      return new Date().toISOString().slice(0, 10);
     }
-    function saveDB(db) { localStorage.setItem('ktm_db_v1', JSON.stringify(db)); }
-    function getSession() { return JSON.parse(localStorage.getItem('ktm_session_v1') || 'null'); }
+
+    function getDB() {
+      const def = {
+        users: [],
+        deposits: [],
+        withdraws: [],
+        giftCodes: [{ code: 'KTM20', amount: 50, claims: {} }],
+        giftHistory: []
+      };
+      return JSON.parse(localStorage.getItem('ktm_db_v2') || JSON.stringify(def));
+    }
+    function saveDB(db) { localStorage.setItem('ktm_db_v2', JSON.stringify(db)); }
+    function getSession() { return JSON.parse(localStorage.getItem('ktm_session_v2') || 'null'); }
 
     // 1. Splash -> Auth
     window.addEventListener('DOMContentLoaded', () => {
@@ -736,7 +823,7 @@
 
       let p = 0;
       const t = setInterval(() => {
-        p += Math.floor(Math.random() * 16) + 8;
+        p += Math.floor(Math.random() * 18) + 10;
         if (p >= 100) {
           p = 100;
           clearInterval(t);
@@ -745,12 +832,12 @@
           setTimeout(() => {
             document.getElementById('splash-screen').classList.add('hide');
             document.getElementById('auth-screen').classList.add('show');
-          }, 300);
+          }, 250);
         } else {
           document.getElementById('progress-fill').style.width = p + '%';
           document.getElementById('splash-percent').textContent = p + '%';
         }
-      }, 120);
+      }, 100);
 
       renderProducts();
     });
@@ -762,7 +849,7 @@
       document.getElementById('form-signup').classList.toggle('active', mode === 'signup');
     }
 
-    // 2. Sign Up with Referral Tracking
+    // 2. Sign Up with Referral Count
     function handleSignup(e) {
       e.preventDefault();
       const name = document.getElementById('signup-name').value.trim();
@@ -771,11 +858,15 @@
       const refBy = document.getElementById('signup-ref').value.trim().toUpperCase();
 
       const db = getDB();
-      if (db.users.find(u => u.phone === phone)) return showToast('This number is already registered!');
+      if (db.users.find(u => u.phone === phone)) return showToast('This number already exists!');
 
       const uid = 'ktm_' + Math.floor(1000 + Math.random() * 9000);
       const refCode = 'KTM' + Math.floor(1000 + Math.random() * 9000);
-      const newUser = { uid, name, phone, pass, refCode, refBy, balance: 0, promo: 160, deposits: 0, withdraws: 0, plans: 0, refCount: 0, refComm: 0, lastLogin: new Date().toLocaleString() };
+      const newUser = {
+        uid, name, phone, pass, refCode, refBy,
+        balance: 0, promo: 160, deposits: 0, withdraws: 0,
+        plans: 0, refCount: 0, refComm: 0, lastLogin: new Date().toLocaleString()
+      };
 
       if (refBy) {
         const parent = db.users.find(u => u.refCode === refBy);
@@ -784,12 +875,12 @@
 
       db.users.push(newUser);
       saveDB(db);
-      localStorage.setItem('ktm_session_v1', JSON.stringify(phone));
+      localStorage.setItem('ktm_session_v2', JSON.stringify(phone));
       enterApp();
-      showToast('Account created successfully!');
+      showToast('Account created!');
     }
 
-    // 3. Login (Admin OR User)
+    // 3. Login (Admin OR Member)
     function handleLogin(e) {
       e.preventDefault();
       const userVal = document.getElementById('login-user').value.trim();
@@ -803,14 +894,12 @@
       }
 
       const db = getDB();
-      let u = db.users.find(x => (x.phone === userVal || x.uid === userVal) && x.pass === passVal);
-      if (!u) {
-        // ডেমো হিসেবে নতুন ইউজার হলে অটো ঢোকার সুযোগ না দিয়ে এরর দেখানো
-        return showToast('Invalid phone or password! Please Sign Up first.');
-      }
+      const u = db.users.find(x => (x.phone === userVal || x.uid === userVal) && x.pass === passVal);
+      if (!u) return showToast('Invalid phone/UID or password!');
+
       u.lastLogin = new Date().toLocaleString();
       saveDB(db);
-      localStorage.setItem('ktm_session_v1', JSON.stringify(u.phone));
+      localStorage.setItem('ktm_session_v2', JSON.stringify(u.phone));
       enterApp();
     }
 
@@ -823,7 +912,7 @@
     }
 
     function logoutAll() {
-      localStorage.removeItem('ktm_session_v1');
+      localStorage.removeItem('ktm_session_v2');
       document.getElementById('main-app').classList.remove('show');
       document.getElementById('admin-screen').classList.remove('show');
       document.getElementById('auth-screen').classList.add('show');
@@ -856,6 +945,33 @@
       document.getElementById('ref-comm-2').textContent = '৳' + u.refComm;
       const base = window.location.origin + window.location.pathname;
       document.getElementById('my-ref-link').textContent = `${base}?ref=${u.refCode}`;
+
+      // User Deposit History with Approved / Rejected status
+      const myDeps = db.deposits.filter(d => d.userPhone === u.phone);
+      document.getElementById('user-dep-history').innerHTML = myDeps.length ? myDeps.map(d => `
+        <div class="hist-item">
+          <div><b>৳${d.amount}</b> (${d.trx})<br><span style="font-size:10px;color:#888;">${d.time}</span></div>
+          <span class="st-${d.status.toLowerCase()}">${d.status}</span>
+        </div>
+      `).join('') : `<div style="font-size:12px; color:#6b7280;">No deposit history yet.</div>`;
+
+      // User Withdraw History with Approved / Rejected status
+      const myWds = db.withdraws.filter(w => w.userPhone === u.phone);
+      document.getElementById('user-wd-history').innerHTML = myWds.length ? myWds.map(w => `
+        <div class="hist-item">
+          <div><b>৳${w.amount}</b> (${w.method}: ${w.number})<br><span style="font-size:10px;color:#888;">${w.time}</span></div>
+          <span class="st-${w.status.toLowerCase()}">${w.status}</span>
+        </div>
+      `).join('') : `<div style="font-size:12px; color:#6b7280;">No withdraw history yet.</div>`;
+
+      // Gift History
+      const myGifts = (db.giftHistory || []).filter(g => g.userPhone === u.phone);
+      document.getElementById('gift-history-list').innerHTML = myGifts.length ? myGifts.map(g => `
+        <div class="hist-item">
+          <div><b>${g.code}</b><br><span style="font-size:10px;color:#888;">${g.time}</span></div>
+          <span class="st-approved">+৳${g.amount}</span>
+        </div>
+      `).join('') : `<div style="font-size:12px; color:#6b7280;">You have not redeemed any gift codes yet.</div>`;
     }
 
     function renderProducts() {
@@ -887,7 +1003,7 @@
       showToast('KTM Bike Package activated!');
     }
 
-    // 4. Deposit & Withdraw Requests -> Admin Panel
+    // 4. Deposit & Withdraw
     function setDepAmt(amt, el) {
       document.getElementById('dep-amount').value = amt;
       document.querySelectorAll('#tab-deposit .amt-chip').forEach(c => c.classList.remove('active'));
@@ -897,6 +1013,7 @@
     function submitDeposit(e) {
       e.preventDefault();
       const amt = Number(document.getElementById('dep-amount').value);
+      if (amt < 600) return showToast('Minimum deposit is ৳600!');
       const trx = document.getElementById('dep-trx').value.trim();
       const db = getDB();
       const u = db.users.find(x => x.phone === getSession());
@@ -904,6 +1021,7 @@
 
       db.deposits.unshift({ id: Date.now(), userPhone: u.phone, userName: u.name, method: 'Nagad', amount: amt, trx, status: 'Pending', time: new Date().toLocaleString() });
       saveDB(db);
+      renderUserData();
       e.target.reset();
       showToast('Deposit request sent to Admin!');
     }
@@ -932,11 +1050,65 @@
       showToast('Withdraw request sent to Admin!');
     }
 
-    // 5. Admin Functions
+    // 5. Gift Code Redeem (Max 20 users per day)
+    function handleRedeemGift(e) {
+      e.preventDefault();
+      const codeVal = document.getElementById('gift-code-inp').value.trim().toUpperCase();
+      const db = getDB();
+      const u = db.users.find(x => x.phone === getSession());
+      if (!u) return;
+
+      const gc = (db.giftCodes || []).find(g => g.code === codeVal);
+      if (!gc) return showToast('Invalid gift code!');
+
+      const day = todayKey();
+      gc.claims = gc.claims || {};
+      gc.claims[day] = gc.claims[day] || [];
+
+      if (gc.claims[day].includes(u.phone)) return showToast('You already redeemed this code today!');
+      if (gc.claims[day].length >= 20) return showToast('Daily limit (20 users) reached for this code!');
+
+      gc.claims[day].push(u.phone);
+      u.balance += gc.amount;
+      db.giftHistory = db.giftHistory || [];
+      db.giftHistory.unshift({ userPhone: u.phone, code: gc.code, amount: gc.amount, time: new Date().toLocaleString() });
+
+      saveDB(db);
+      renderUserData();
+      document.getElementById('gift-code-inp').value = '';
+      showToast(`৳${gc.amount} added to your balance!`);
+    }
+
+    // 6. Change Password (3 fields)
+    function openPassModal() { document.getElementById('pass-modal').classList.add('show'); }
+    function closePassModal() { document.getElementById('pass-modal').classList.remove('show'); }
+
+    function handleChangePassword(e) {
+      e.preventDefault();
+      const oldP = document.getElementById('old-pass-inp').value;
+      const newP = document.getElementById('new-pass-inp').value;
+      const confP = document.getElementById('confirm-pass-inp').value;
+
+      if (newP !== confP) return showToast('New password and confirm password do not match!');
+
+      const db = getDB();
+      const u = db.users.find(x => x.phone === getSession());
+      if (!u) return;
+      if (u.pass !== oldP) return showToast('Previous password is incorrect!');
+
+      u.pass = newP;
+      saveDB(db);
+      e.target.reset();
+      closePassModal();
+      showToast('Password changed successfully!');
+    }
+
+    // 7. Admin Panel Functions
     function switchAdminTab(t) {
       currentAdminTab = t;
-      document.getElementById('a-tab-dep').classList.toggle('active', t === 'dep');
-      document.getElementById('a-tab-wd').classList.toggle('active', t === 'wd');
+      ['dep', 'wd', 'users', 'gift'].forEach(k => {
+        document.getElementById('a-tab-' + k).classList.toggle('active', k === t);
+      });
       renderAdmin();
     }
 
@@ -947,29 +1119,111 @@
       document.getElementById('adm-wd-cnt').textContent = db.withdraws.filter(w => w.status === 'Pending').length;
 
       const listEl = document.getElementById('admin-list');
-      const items = currentAdminTab === 'dep' ? db.deposits : db.withdraws;
-      if (!items.length) {
-        listEl.innerHTML = `<div class="req-card" style="text-align:center;">No requests yet.</div>`;
-        return;
-      }
 
-      listEl.innerHTML = items.map(it => `
-        <div class="req-card ${it.status.toLowerCase()}">
-          <div style="display:flex; justify-content:space-between; font-weight:800;">
-            <span>${it.userName} (${it.userPhone})</span>
-            <span>৳${it.amount}</span>
+      if (currentAdminTab === 'dep' || currentAdminTab === 'wd') {
+        const items = currentAdminTab === 'dep' ? db.deposits : db.withdraws;
+        if (!items.length) {
+          listEl.innerHTML = `<div class="req-card" style="text-align:center;">No requests yet.</div>`;
+          return;
+        }
+        listEl.innerHTML = items.map(it => `
+          <div class="req-card ${it.status.toLowerCase()}">
+            <div style="display:flex; justify-content:space-between; font-weight:800;">
+              <span>${it.userName} (${it.userPhone})</span>
+              <span>৳${it.amount}</span>
+            </div>
+            <div style="font-size:12px; color:#555; margin-top:4px;">
+              Method: ${it.method} | ${currentAdminTab === 'dep' ? 'TrxID: ' + it.trx : 'Number: ' + it.number}
+            </div>
+            <div style="font-size:11px; color:#888;">Status: <b>${it.status}</b> • ${it.time}</div>
+            ${it.status === 'Pending' ? `
+              <div class="req-actions">
+                <button class="btn-approve" onclick="processReq('${currentAdminTab}', ${it.id}, 'Approved')">Approve</button>
+                <button class="btn-reject" onclick="processReq('${currentAdminTab}', ${it.id}, 'Rejected')">Reject</button>
+              </div>` : ''}
           </div>
-          <div style="font-size:12px; color:#555; margin-top:4px;">
-            Method: ${it.method} | ${currentAdminTab === 'dep' ? 'TrxID: ' + it.trx : 'Number: ' + it.number}
+        `).join('');
+      } else if (currentAdminTab === 'users') {
+        if (!db.users.length) {
+          listEl.innerHTML = `<div class="req-card" style="text-align:center;">No members registered yet.</div>`;
+          return;
+        }
+        listEl.innerHTML = db.users.map((u, idx) => `
+          <div class="req-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <b>${u.name} (${u.uid})</b>
+              <button class="btn-edit-sm" onclick="adminEditUser(${idx})">Edit Phone / Pass</button>
+            </div>
+            <div style="font-size:12px; color:#374151; margin-top:6px;">
+              Phone: <b>${u.phone}</b> | Password: <b>${u.pass}</b>
+            </div>
+            <div style="font-size:11px; color:#6b7280; margin-top:2px;">
+              Balance: ৳${u.balance} | Ref Code: ${u.refCode} | Refs: ${u.refCount}
+            </div>
           </div>
-          <div style="font-size:11px; color:#888;">Status: <b>${it.status}</b> • ${it.time}</div>
-          ${it.status === 'Pending' ? `
-            <div class="req-actions">
-              <button class="btn-approve" onclick="processReq('${currentAdminTab}', ${it.id}, 'Approved')">Approve</button>
-              <button class="btn-reject" onclick="processReq('${currentAdminTab}', ${it.id}, 'Rejected')">Reject</button>
-            </div>` : ''}
-        </div>
-      `).join('');
+        `).join('');
+      } else if (currentAdminTab === 'gift') {
+        const day = todayKey();
+        const codesHtml = (db.giftCodes || []).map(g => {
+          const usedToday = (g.claims && g.claims[day]) ? g.claims[day].length : 0;
+          return `
+            <div class="req-card">
+              <div style="display:flex; justify-content:space-between; font-weight:800;">
+                <span>Code: ${g.code}</span>
+                <span>Reward: ৳${g.amount}</span>
+              </div>
+              <div style="font-size:12px; color:#555; margin-top:4px;">Today Redeemed: <b>${usedToday} / 20</b> users</div>
+            </div>`;
+        }).join('');
+
+        listEl.innerHTML = `
+          <div class="req-card">
+            <div style="font-weight:800; margin-bottom:8px;">Create Gift Code (Max 20 Users / Day)</div>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="adm-gc-code" class="form-input" placeholder="Code (e.g. KTM100)" style="text-transform:uppercase;" />
+              <input type="number" id="adm-gc-amt" class="form-input" placeholder="Amount ৳" style="max-width:120px;" />
+              <button class="btn-approve" style="flex:0 0 80px;" onclick="adminCreateGift()">Add</button>
+            </div>
+          </div>
+          ${codesHtml}
+        `;
+      }
+    }
+
+    function adminEditUser(idx) {
+      const db = getDB();
+      const u = db.users[idx];
+      if (!u) return;
+      const newPhone = prompt('Enter new phone number:', u.phone);
+      if (!newPhone) return;
+      const newPass = prompt('Enter new password:', u.pass);
+      if (!newPass) return;
+
+      const oldPhone = u.phone;
+      u.phone = newPhone.trim();
+      u.pass = newPass;
+
+      db.deposits.forEach(d => { if (d.userPhone === oldPhone) d.userPhone = u.phone; });
+      db.withdraws.forEach(w => { if (w.userPhone === oldPhone) w.userPhone = u.phone; });
+
+      saveDB(db);
+      renderAdmin();
+      showToast('User phone & password updated!');
+    }
+
+    function adminCreateGift() {
+      const code = document.getElementById('adm-gc-code').value.trim().toUpperCase();
+      const amount = Number(document.getElementById('adm-gc-amt').value);
+      if (!code || !amount || amount <= 0) return showToast('Enter valid code and amount!');
+
+      const db = getDB();
+      db.giftCodes = db.giftCodes || [];
+      if (db.giftCodes.find(x => x.code === code)) return showToast('Code already exists!');
+
+      db.giftCodes.unshift({ code, amount, claims: {} });
+      saveDB(db);
+      renderAdmin();
+      showToast('Gift code created!');
     }
 
     function processReq(type, id, action) {
@@ -983,13 +1237,20 @@
       if (type === 'dep' && action === 'Approved' && u) {
         u.balance += item.amount;
         u.deposits += item.amount;
-        // 3-Level Referral Commission (25%, 3%, 1%)
+        // 3-Level Referral Commission: 25%, 3%, 1%
         const l1 = u.refBy ? db.users.find(x => x.refCode === u.refBy) : null;
-        if (l1) { const c1 = Math.round(item.amount * 0.25); l1.balance += c1; l1.refComm += c1;
+        if (l1) {
+          const c1 = Math.round(item.amount * 0.25);
+          l1.balance += c1; l1.refComm += c1;
           const l2 = l1.refBy ? db.users.find(x => x.refCode === l1.refBy) : null;
-          if (l2) { const c2 = Math.round(item.amount * 0.03); l2.balance += c2; l2.refComm += c2;
+          if (l2) {
+            const c2 = Math.round(item.amount * 0.03);
+            l2.balance += c2; l2.refComm += c2;
             const l3 = l2.refBy ? db.users.find(x => x.refCode === l2.refBy) : null;
-            if (l3) { const c3 = Math.round(item.amount * 0.01); l3.balance += c3; l3.refComm += c3; }
+            if (l3) {
+              const c3 = Math.round(item.amount * 0.01);
+              l3.balance += c3; l3.refComm += c3;
+            }
           }
         }
       }
@@ -1003,13 +1264,14 @@
       showToast(`${type.toUpperCase()} ${action}`);
     }
 
-    // 6. UI Helpers
+    // 8. UI Helpers
     function switchTab(tab) {
       document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + tab).classList.add('active');
       const nav = document.getElementById('nav-' + tab);
       if (nav) nav.classList.add('active');
+      renderUserData();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function openTgModal() { document.getElementById('tg-modal').classList.add('show'); }
