@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KTM — Premium Rewards, Better Experience</title>
+  <style>
+    :root {
+      --bg-cream: #fff7ef;
+      --brand-orange: #ff5500;
+      --brand-red: #c81b1b;
+      --text-main: #1f2328;
+      --text-muted: #6b7280;
+      --border-soft: rgba(200, 27, 27, 0.14);
+      --shadow-soft: 0 8px 24px rgba(200, 27, 27, 0.08);
+      --gold: #f5b727;
+      --nagad: #f7941d;
+      --bkash: #e2136e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fff4e6 0%, #ffe6d5 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: var(--bg-cream);
+      position: relative;
+      padding-bottom: 84px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
+      overflow-x: hidden;
+      display: none;
+    }
+    .app-shell.show { display: block; }
+
+    /* ================= SPLASH LOADER ================= */
+    #splash-screen {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at top right, #ff7b00 0%, #1a100d 45%, #0c0d10 100%);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #splash-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-card {
+      width: 100%; max-width: 340px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(18px); border-radius: 28px; padding: 36px 26px; text-align: center;
+    }
+    .splash-logo {
+      font-size: 54px; font-weight: 900; letter-spacing: 3px;
+      background: linear-gradient(135deg, #fff 10%, #ff9933 55%, #ff4500 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px;
+    }
+    .splash-badge {
+      display: inline-block; background: linear-gradient(90deg, var(--brand-red), var(--brand-orange));
+      color: #fff; font-size: 12px; font-weight: 700; padding: 7px 16px; border-radius: 999px; margin-bottom: 24px;
+    }
+    .splash-status { color: rgba(255,255,255,0.85); font-size: 13px; margin-bottom: 14px; }
+    .progress-track { width: 100%; height: 8px; background: rgba(255,255,255,0.16); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff9933, #ff5500, #ff2a00); transition: width 0.12s linear; }
+    .splash-percent { color: #ffb366; font-size: 12px; font-weight: 700; margin-top: 10px; }
+
+    /* ================= AUTH SCREEN ================= */
+    #auth-screen {
+      position: fixed; inset: 0; z-index: 8000;
+      background: linear-gradient(160deg, #fff4e6 0%, #ffe0c2 55%, #ffd1a6 100%);
+      display: none; align-items: center; justify-content: center; padding: 20px; overflow-y: auto;
+    }
+    #auth-screen.show { display: flex; }
+    .auth-card {
+      width: 100%; max-width: 390px; background: #fff; border-radius: 26px; padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(200,27,27,0.15); border: 1px solid var(--border-soft);
+    }
+    .auth-logo { text-align: center; font-size: 40px; font-weight: 900; color: var(--brand-red); letter-spacing: 2px; }
+    .auth-sub { text-align: center; font-size: 12px; color: var(--text-muted); margin-bottom: 18px; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; background: #fff3e6; padding: 4px; border-radius: 14px; margin-bottom: 18px; }
+    .auth-tab-btn { border: none; background: transparent; padding: 10px; border-radius: 10px; font-size: 14px; font-weight: 700; color: var(--text-muted); cursor: pointer; }
+    .auth-tab-btn.active { background: linear-gradient(90deg, var(--brand-red), var(--brand-orange)); color: #fff; }
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 5px; }
+    .form-input {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #e5e7eb;
+      font-size: 14px; outline: none; background: #fff;
+    }
+    .form-input:focus { border-color: var(--brand-orange); }
+    .btn-main {
+      width: 100%; padding: 13px; border: none; border-radius: 14px;
+      background: linear-gradient(90deg, var(--brand-red), var(--brand-orange));
+      color: #fff; font-size: 15px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 18px rgba(200,27,27,0.25);
+    }
+    .auth-form { display: none; }
+    .auth-form.active { display: block; }
+
+    /* ================= ADMIN PANEL ================= */
+    #admin-screen {
+      position: fixed; inset: 0; z-index: 7500; background: #f3f4f6;
+      display: none; flex-direction: column; overflow-y: auto;
+    }
+    #admin-screen.show { display: flex; }
+    .admin-header {
+      background: linear-gradient(90deg, #1f2937, #111827); color: #fff;
+      padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .admin-body { padding: 16px; max-width: 720px; width: 100%; margin: 0 auto; }
+    .admin-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .a-stat { background: #fff; padding: 14px; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center; }
+    .a-stat-num { font-size: 20px; font-weight: 900; color: var(--brand-red); }
+    .a-stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .a-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .a-tab {
+      flex: 1; padding: 10px; border: none; border-radius: 12px; background: #e5e7eb;
+      font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .a-tab.active { background: var(--brand-red); color: #fff; }
+    .req-card {
+      background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-left: 4px solid var(--brand-orange);
+    }
+    .req-card.approved { border-left-color: #16a34a; }
+    .req-card.rejected { border-left-color: #dc2626; }
+    .req-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .btn-approve { flex: 1; padding: 8px; border: none; border-radius: 10px; background: #16a34a; color: #fff; font-weight: 700; cursor: pointer; }
+    .btn-reject { flex: 1; padding: 8px; border: none; border-radius: 10px; background: #dc2626; color: #fff; font-weight: 700; cursor: pointer; }
+
+    /* ================= MODALS ================= */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); backdrop-filter: blur(5px);
+      display: none; align-items: center; justify-content: center; z-index: 6000; padding: 20px;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 360px; background: #fffaf3; border-radius: 26px; padding: 24px 20px 20px;
+      text-align: center; position: relative; border: 1px solid #ffe0c2;
+    }
+    .modal-close-x {
+      position: absolute; top: 14px; right: 14px; width: 32px; height: 32px;
+      border-radius: 50%; border: 1px solid #ead8c5; background: #fff; font-size: 18px; cursor: pointer;
+    }
+    .tg-btn {
+      display: flex; align-items: center; justify-content: space-between; text-decoration: none;
+      padding: 13px 16px; border-radius: 16px; font-weight: 700; font-size: 14px; margin-bottom: 12px;
+    }
+    .tg-btn.primary { background: linear-gradient(90deg, #c91d1d, #ff4d00); color: #fff; }
+    .tg-btn.secondary { background: linear-gradient(90deg, #f5b727, #ffd966); color: #2b1d00; }
+    .tg-icon { width: 28px; height: 28px; border-radius: 50%; background: #229ed9; color: #fff; display: inline-flex; align-items: center; justify-content: center; margin-right: 8px; }
+    .modal-close-btn { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid #e7d8c9; background: #fff; font-weight: 700; cursor: pointer; }
+
+    /* ================= HEADER ================= */
+    .top-header { padding: 12px 16px 8px; display: flex; align-items: center; justify-content: space-between; }
+    .brand-pill { display: flex; align-items: center; gap: 8px; background: #fff; padding: 6px 12px; border-radius: 14px; box-shadow: var(--shadow-soft); border: 1px solid var(--border-soft); }
+    .brand-text { font-weight: 900; font-size: 18px; color: var(--brand-red); }
+    .vip-tag { background: var(--brand-red); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .lang-toggle { display: flex; background: #fff; padding: 3px; border-radius: 999px; border: 1px solid var(--border-soft); }
+    .lang-btn { border: none; background: transparent; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; color: var(--text-muted); }
+    .lang-btn.active { background: var(--brand-red); color: #fff; }
+    .icon-circle { width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 1px solid var(--border-soft); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; position: relative; font-size: 15px; }
+    .notif-dot { position: absolute; top: -2px; right: -2px; background: var(--brand-red); color: #fff; font-size: 9px; font-weight: 800; width: 15px; height: 15px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+    .notice-bar {
+      margin: 0 16px 12px; background: #fff; border: 1px solid var(--border-soft);
+      border-radius: 14px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; font-size: 12px;
+    }
+    .notice-badge { background: var(--brand-red); color: #fff; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px; }
+
+    .tab-page { display: none; padding: 0 16px; }
+    .tab-page.active { display: block; }
+
+    /* ================= HOME WALLET CARD ================= */
+    .hero-card {
+      background: linear-gradient(135deg, #b81414 0%, #e63900 60%, #ff7b00 100%);
+      color: #fff; border-radius: 22px; padding: 18px; box-shadow: 0 12px 26px rgba(200,27,27,0.28); margin-bottom: 14px;
+    }
+    .hero-lbl { font-size: 12px; opacity: 0.9; }
+    .hero-amt { font-size: 32px; font-weight: 900; margin: 4px 0; }
+    .hero-sub { font-size: 11px; opacity: 0.88; margin-bottom: 14px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px solid rgba(255,255,255,0.22); padding-top: 10px; }
+    .hs-l { font-size: 10px; opacity: 0.85; }
+    .hs-v { font-size: 15px; font-weight: 800; }
+
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .q-btn { background: #fff; border: 1px solid var(--border-soft); border-radius: 16px; padding: 11px 4px; text-align: center; cursor: pointer; box-shadow: var(--shadow-soft); }
+    .q-icon { width: 36px; height: 36px; border-radius: 12px; background: #fff3e6; margin: 0 auto 5px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .q-lbl { font-size: 11px; font-weight: 700; }
+
+    /* ================= 2-COLUMN KTM PRODUCT GRID ================= */
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 10px; }
+    .section-title { font-size: 15px; font-weight: 800; }
+    .section-link { font-size: 12px; color: var(--brand-red); font-weight: 700; cursor: pointer; }
+
+    .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .p-card {
+      background: #fff; border: 1px solid var(--border-soft); border-radius: 18px; padding: 10px;
+      box-shadow: var(--shadow-soft); display: flex; flex-direction: column;
+    }
+    .p-pkg-tag {
+      display: inline-block; align-self: flex-start; background: #fff0d6; color: #b45309;
+      font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .p-img {
+      width: 100%; height: 92px; object-fit: cover; border-radius: 12px; background: #f3f4f6; margin-bottom: 8px;
+    }
+    .p-name { font-size: 13px; font-weight: 800; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p-meta { font-size: 10px; color: var(--text-muted); margin-bottom: 8px; }
+    .p-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+    .p-price { font-size: 14px; font-weight: 900; color: #111827; }
+    .p-daily { font-size: 11px; font-weight: 800; color: var(--brand-red); }
+    .p-buy-btn {
+      width: 100%; margin-top: 8px; padding: 7px; border: none; border-radius: 10px;
+      background: linear-gradient(90deg, var(--brand-red), var(--brand-orange));
+      color: #fff; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+
+    /* ================= REFERRAL PAGE ================= */
+    .ref-tabs { display: grid; grid-template-columns: 1fr 1fr; background: #b81414; border-radius: 14px 14px 0 0; overflow: hidden; margin-top: 12px; }
+    .ref-tab { padding: 10px; border: none; background: transparent; color: rgba(255,255,255,0.8); font-weight: 700; font-size: 12px; cursor: pointer; }
+    .ref-tab.active { background: rgba(255,255,255,0.18); color: #fff; }
+    .ref-grid-box {
+      background: #fff; border-radius: 0 0 18px 18px; padding: 16px; display: grid;
+      grid-template-columns: 1fr 1fr; gap: 14px; text-align: center; box-shadow: var(--shadow-soft); margin-bottom: 14px;
+    }
+    .rg-val { font-size: 18px; font-weight: 900; color: var(--brand-red); }
+    .rg-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .invite-btn {
+      width: 100%; padding: 14px; border: none; border-radius: 16px;
+      background: linear-gradient(90deg, #b81414, #e63900); color: #fff;
+      font-size: 15px; font-weight: 800; cursor: pointer; margin-bottom: 14px;
+    }
+    .level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .lvl-card { background: #fff; border: 1px solid var(--border-soft); border-radius: 16px; padding: 12px 6px; text-align: center; box-shadow: var(--shadow-soft); }
+    .lvl-title { font-size: 12px; font-weight: 800; color: #b45309; }
+    .lvl-pct { font-size: 22px; font-weight: 900; color: var(--brand-red); margin: 4px 0; }
+    .lvl-desc { font-size: 10px; color: var(--text-muted); }
+
+    /* ================= PROFILE PAGE (EXACT SCREENSHOT STYLE) ================= */
+    .prof-banner {
+      background: linear-gradient(135deg, #991b1b 0%, #dc2626 60%, #ea580c 100%);
+      color: #fff; border-radius: 22px; padding: 18px; margin-bottom: 12px;
+      box-shadow: 0 12px 26px rgba(153,27,27,0.28);
+    }
+    .prof-top { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+    .prof-vip-box {
+      width: 58px; height: 58px; border-radius: 16px; background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.3); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; font-weight: 800; font-size: 11px; flex-shrink: 0;
+    }
+    .prof-name { font-size: 19px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    .prof-vip-chip { background: var(--gold); color: #3b2400; font-size: 10px; padding: 2px 8px; border-radius: 999px; font-weight: 800; }
+    .uid-pill {
+      display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.18);
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; margin-top: 5px; cursor: pointer;
+    }
+    .prof-bal-card {
+      background: #fff; border: 1px solid var(--border-soft); border-radius: 20px; padding: 16px;
+      box-shadow: var(--shadow-soft); margin-bottom: 12px;
+    }
+    .wd-banner {
+      background: #fff8e6; border: 1px solid #fde68a; border-radius: 16px; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; cursor: pointer;
+    }
+    .two-col-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .tm-card {
+      background: #fff; border: 1px solid var(--border-soft); border-radius: 16px; padding: 12px;
+      display: flex; align-items: center; gap: 10px; cursor: pointer; box-shadow: var(--shadow-soft);
+    }
+    .tm-icon { width: 34px; height: 34px; border-radius: 10px; background: #fff3e6; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+    .tm-title { font-size: 13px; font-weight: 800; }
+    .tm-sub { font-size: 10px; color: var(--text-muted); }
+
+    .list-card { background: #fff; border: 1px solid var(--border-soft); border-radius: 18px; overflow: hidden; margin-bottom: 12px; box-shadow: var(--shadow-soft); }
+    .list-row {
+      padding: 13px 15px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #f5ebe0; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .list-row:last-child { border-bottom: none; }
+    .badge-new { background: var(--brand-red); color: #fff; font-size: 10px; padding: 2px 8px; border-radius: 999px; font-weight: 800; }
+
+    .service-grid-card {
+      background: #fff; border: 1px solid var(--border-soft); border-radius: 18px; padding: 14px;
+      box-shadow: var(--shadow-soft); margin-bottom: 12px;
+    }
+    .sg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; text-align: center; }
+    .sg-item { cursor: pointer; }
+    .sg-icon { width: 42px; height: 42px; border-radius: 14px; background: #fff4e6; margin: 0 auto 5px; display: flex; align-items: center; justify-content: center; font-size: 19px; }
+    .sg-lbl { font-size: 11px; font-weight: 700; }
+
+    .logout-btn {
+      width: 100%; padding: 13px; border-radius: 16px; border: 1px solid var(--border-soft);
+      background: #fff; color: var(--brand-red); font-size: 14px; font-weight: 800; cursor: pointer; margin-bottom: 12px;
+    }
+
+    /* ================= DEPOSIT & WITHDRAW SUB-PAGES ================= */
+    .sub-header { display: flex; justify-content: space-between; align-items: center; padding: 6px 0 12px; }
+    .back-btn { background: #fff; border: 1px solid var(--border-soft); border-radius: 10px; padding: 6px 12px; font-weight: 800; cursor: pointer; }
+    .teal-card {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); color: #fff;
+      border-radius: 20px; padding: 18px; margin-bottom: 14px;
+    }
+    .amt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .amt-chip {
+      padding: 10px 6px; border: 1.5px solid #e5e7eb; border-radius: 12px; background: #fff;
+      font-weight: 800; font-size: 13px; text-align: center; cursor: pointer;
+    }
+    .amt-chip.active { border-color: var(--brand-orange); background: #fff3e6; color: var(--brand-red); }
+    .copy-box {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #fff8eb; border: 1.5px dashed var(--nagad); border-radius: 14px; padding: 12px; margin: 10px 0;
+    }
+    .method-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .m-card {
+      border: 2px solid #e5e7eb; border-radius: 14px; padding: 12px; text-align: center;
+      font-weight: 800; cursor: pointer; background: #fff;
+    }
+    .m-card.active.nagad { border-color: var(--nagad); background: #fff8eb; color: #b45309; }
+    .m-card.active.bkash { border-color: var(--bkash); background: #fff0f6; color: var(--bkash); }
+
+    /* Floating Live Chat */
+    .live-chat-btn {
+      position: fixed; right: max(16px, calc(50% - 204px)); bottom: 82px;
+      background: linear-gradient(90deg, var(--brand-red), var(--brand-orange));
+      color: #fff; border: none; padding: 10px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 6px;
+      box-shadow: 0 10px 22px rgba(200,27,27,0.35); cursor: pointer; z-index: 400; text-decoration: none;
+    }
+
+    /* ================= BOTTOM NAV ================= */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 440px; background: #fff; border-top: 1px solid #f1dfd0;
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px 12px; z-index: 500;
+    }
+    .nav-btn {
+      background: transparent; border: none; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #7c828d; cursor: pointer;
+    }
+    .nav-btn.active { color: var(--brand-red); }
+    .nav-icon { font-size: 20px; line-height: 1; }
+
+    .toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+      background: #111827; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; z-index: 99999; display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast">Done!</div>
+
+  <!-- 1. SPLASH SCREEN -->
+  <div id="splash-screen">
+    <div class="splash-card">
+      <div class="splash-logo">KTM</div>
+      <div class="splash-badge">Premium Rewards, Better Experience</div>
+      <div class="splash-status" id="splash-status">Loading KTM platform...</div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="splash-percent" id="splash-percent">0%</div>
+    </div>
+  </div>
+
+  <!-- 2. LOGIN / SIGN UP -->
+  <div id="auth-screen">
+    <div class="auth-card">
+      <div class="auth-logo">KTM</div>
+      <div class="auth-sub">Login or Sign Up to continue</div>
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="tab-btn-login" onclick="switchAuthTab('login')">Login</button>
+        <button class="auth-tab-btn" id="tab-btn-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <form class="auth-form active" id="form-login" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label">Email or Phone Number</label>
+          <input type="text" id="login-user" class="form-input" placeholder="01XXXXXXXXX or email" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="login-pass" class="form-input" placeholder="Enter password" required />
+        </div>
+        <button type="submit" class="btn-main">Login</button>
+      </form>
+
+      <form class="auth-form" id="form-signup" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="signup-name" class="form-input" placeholder="Your full name" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" id="signup-phone" class="form-input" placeholder="01XXXXXXXXX" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="signup-pass" class="form-input" placeholder="Create password" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Referral Code (Optional)</label>
+          <input type="text" id="signup-ref" class="form-input" placeholder="e.g. KTM1001" />
+        </div>
+        <button type="submit" class="btn-main">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. ADMIN PANEL -->
+  <div id="admin-screen">
+    <div class="admin-header">
+      <div>
+        <div style="font-size:18px; font-weight:900;">KTM Admin Panel</div>
+        <div style="font-size:11px; opacity:0.8;">mrajuan203@gmail.com</div>
+      </div>
+      <button class="back-btn" onclick="logoutAll()" style="background:#ef4444; color:#fff; border:none;">Log Out</button>
+    </div>
+    <div class="admin-body">
+      <div class="admin-stats">
+        <div class="a-stat"><div class="a-stat-num" id="adm-users-cnt">0</div><div class="a-stat-lbl">Total Users</div></div>
+        <div class="a-stat"><div class="a-stat-num" id="adm-dep-cnt">0</div><div class="a-stat-lbl">Deposit Req</div></div>
+        <div class="a-stat"><div class="a-stat-num" id="adm-wd-cnt">0</div><div class="a-stat-lbl">Withdraw Req</div></div>
+      </div>
+      <div class="a-tabs">
+        <button class="a-tab active" id="a-tab-dep" onclick="switchAdminTab('dep')">Deposit Requests</button>
+        <button class="a-tab" id="a-tab-wd" onclick="switchAdminTab('wd')">Withdraw Requests</button>
+      </div>
+      <div id="admin-list"></div>
+    </div>
+  </div>
+
+  <!-- 4. TELEGRAM MODAL -->
+  <div id="tg-modal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close-x" onclick="closeTgModal()">&times;</button>
+      <div style="font-size:32px; font-weight:900; color:var(--brand-red);">KTM</div>
+      <div style="font-size:12px; font-weight:700; color:var(--brand-orange); margin-bottom:6px;">Premium Rewards, Better Experience</div>
+      <div style="font-size:19px; font-weight:800;">KTM Community</div>
+      <div style="font-size:12px; color:#6b7280; margin-bottom:16px;">Stay connected with us!</div>
+
+      <a href="https://t.me/+S0cjAmwSp5YxMmY1" target="_blank" class="tg-btn primary">
+        <span style="display:flex; align-items:center;"><span class="tg-icon">✈</span>Join Official Channel</span><span>↗</span>
+      </a>
+      <a href="https://t.me/+ELOA-j2Yen80Mjhl" target="_blank" class="tg-btn secondary">
+        <span style="display:flex; align-items:center;"><span class="tg-icon">✈</span>Join Support Group</span><span>↗</span>
+      </a>
+      <button class="modal-close-btn" onclick="closeTgModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- 5. MAIN APP SHELL -->
+  <div class="app-shell" id="main-app">
+    <header class="top-header">
+      <div class="brand-pill"><span class="brand-text">KTM</span><span class="vip-tag">V0</span></div>
+      <div class="header-actions">
+        <div class="lang-toggle">
+          <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-bn" onclick="setLang('bn')">বাংলা</button>
+        </div>
+        <button class="icon-circle" onclick="openTgModal()">✈</button>
+        <button class="icon-circle" onclick="showToast('Welcome to KTM!')">🔔<span class="notif-dot">1</span></button>
+      </div>
+    </header>
+
+    <div class="notice-bar">
+      <span class="notice-badge">📢</span>
+      <span data-en="Welcome to KTM — Official Nagad Deposit: 01773170184" data-bn="KTM-এ স্বাগতম — অফিশিয়াল নগদ ডিপোজিট: 01773170184">
+        Welcome to KTM — Official Nagad Deposit: 01773170184
+      </span>
+    </div>
+
+    <!-- HOME TAB -->
+    <main id="tab-home" class="tab-page active">
+      <div class="hero-card">
+        <div class="hero-lbl" data-en="KTM Main Wallet Balance" data-bn="KTM মেইন ওয়ালেট ব্যালেন্স">KTM Main Wallet Balance</div>
+        <div class="hero-amt" id="home-bal">৳160.00</div>
+        <div class="hero-sub" id="home-sub">Cash Balance: ৳0 • Promo: ৳160</div>
+        <div class="hero-stats">
+          <div><div class="hs-l">Deposits</div><div class="hs-v" id="home-dep">৳0</div></div>
+          <div><div class="hs-l">Withdrawals</div><div class="hs-v" id="home-wd">৳0</div></div>
+          <div><div class="hs-l">Active Plans</div><div class="hs-v" id="home-plans">0</div></div>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <div class="q-btn" onclick="switchTab('deposit')"><div class="q-icon">💳</div><div class="q-lbl">Deposit</div></div>
+        <div class="q-btn" onclick="switchTab('withdraw')"><div class="q-icon">💸</div><div class="q-lbl">Withdraw</div></div>
+        <div class="q-btn" onclick="showToast('No gift code active')"><div class="q-icon">🎁</div><div class="q-lbl">Gift Code</div></div>
+        <div class="q-btn" onclick="switchTab('product')"><div class="q-icon">👑</div><div class="q-lbl">VIP Panel</div></div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-title">KTM Signature Bike Packages</div>
+        <div class="section-link" onclick="switchTab('product')">Full Catalog →</div>
+      </div>
+      <div class="product-grid" id="home-product-grid"></div>
+    </main>
+
+    <!-- PRODUCT TAB -->
+    <section id="tab-product" class="tab-page">
+      <div class="section-head"><div class="section-title">All KTM Bike Packages (01 – 08)</div></div>
+      <div class="product-grid" id="all-product-grid"></div>
+    </section>
+
+    <!-- REFERRAL TAB -->
+    <section id="tab-referral" class="tab-page">
+      <div class="hero-card" style="text-align:center; margin-bottom:0; border-radius:22px;">
+        <div style="font-size:20px; font-weight:900;">KTM Partner Agency</div>
+        <div class="hero-amt" id="ref-comm">৳0</div>
+        <div class="hero-lbl">Total referral commission</div>
+      </div>
+
+      <div class="ref-tabs">
+        <button class="ref-tab active">Direct Subordinates</button>
+        <button class="ref-tab">Partner & Salary</button>
+      </div>
+      <div class="ref-grid-box">
+        <div><div class="rg-val" id="ref-count">0</div><div class="rg-lbl">Number of register</div></div>
+        <div><div class="rg-val" id="ref-dep-cnt">0</div><div class="rg-lbl">Deposit number</div></div>
+        <div><div class="rg-val" id="ref-comm-2">৳0</div><div class="rg-lbl">Deposit commission</div></div>
+        <div><div class="rg-val" id="ref-friends">0</div><div class="rg-lbl">Invited friends</div></div>
+      </div>
+
+      <button class="invite-btn" onclick="copyRefLink()">🔗 INVITATION LINK (Copy)</button>
+      <div style="font-size:11px; text-align:center; color:#6b7280; margin-bottom:14px; word-break:break-all;" id="my-ref-link"></div>
+
+      <div class="section-head"><div class="section-title">% 3-Level Referral Commission</div></div>
+      <div class="level-grid">
+        <div class="lvl-card"><div class="lvl-title">Level 1 (A)</div><div class="lvl-pct">25%</div><div class="lvl-desc">Direct invited</div></div>
+        <div class="lvl-card"><div class="lvl-title">Level 2 (B)</div><div class="lvl-pct">3%</div><div class="lvl-desc">2nd tier team</div></div>
+        <div class="lvl-card"><div class="lvl-title">Level 3 (C)</div><div class="lvl-pct">1%</div><div class="lvl-desc">3rd tier team</div></div>
+      </div>
+    </section>
+
+    <!-- PROFILE TAB -->
+    <section id="tab-profile" class="tab-page">
+      <div class="prof-banner">
+        <div style="font-weight:900; font-size:20px; text-align:center; letter-spacing:1px;">KTM</div>
+        <div class="prof-top">
+          <div class="prof-vip-box">👑<span>VIP 0</span></div>
+          <div>
+            <div class="prof-name"><span id="prof-username">ROBIUL</span> <span class="prof-vip-chip">VIP 0</span></div>
+            <div class="uid-pill" onclick="copyUid()">UID | <span id="prof-uid">ktm_u_101</span> 📋</div>
+            <div style="font-size:10px; opacity:0.85; margin-top:4px;" id="prof-last-login">Last login: Today</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prof-bal-card">
+        <div style="font-size:12px; color:#6b7280;">Total balance</div>
+        <div style="display:flex; align-items:center; gap:10px; margin:4px 0 14px;">
+          <span style="font-size:28px; font-weight:900;" id="prof-bal">৳160.00</span>
+          <button onclick="renderUserData()" style="border:none; background:#fff3e6; padding:5px 8px; border-radius:8px; cursor:pointer;">🔄</button>
+        </div>
+        <div class="quick-grid" style="margin-bottom:0;">
+          <div class="q-btn" onclick="switchTab('deposit')"><div class="q-icon">👛</div><div class="q-lbl">Wallet</div></div>
+          <div class="q-btn" onclick="switchTab('deposit')"><div class="q-icon">💳</div><div class="q-lbl">Deposit</div></div>
+          <div class="q-btn" onclick="switchTab('withdraw')"><div class="q-icon">💸</div><div class="q-lbl">Withdraw</div></div>
+          <div class="q-btn" onclick="switchTab('product')"><div class="q-icon">👑</div><div class="q-lbl">VIP</div></div>
+        </div>
+      </div>
+
+      <div class="wd-banner" onclick="switchTab('withdraw')">
+        <div>
+          <div style="font-size:14px; font-weight:800;">🛡️ Withdrawable</div>
+          <div style="font-size:11px; color:#6b7280;">Ref Code: <b id="prof-ref-code">KTM1001</b></div>
+        </div>
+        <div style="background:var(--brand-red); color:#fff; padding:5px 12px; border-radius:999px; font-size:12px; font-weight:800;" id="prof-wd-bal">৳0.00 ›</div>
+      </div>
+
+      <div class="two-col-menu">
+        <div class="tm-card" onclick="switchTab('product')"><div class="tm-icon">👑</div><div><div class="tm-title">VIP Products</div><div class="tm-sub">KTM bike plans</div></div></div>
+        <div class="tm-card" onclick="showToast('All transactions synced')"><div class="tm-icon">📄</div><div><div class="tm-title">Transaction</div><div class="tm-sub">My history</div></div></div>
+        <div class="tm-card" onclick="switchTab('deposit')"><div class="tm-icon">💳</div><div><div class="tm-title">Deposit</div><div class="tm-sub">Nagad recharge</div></div></div>
+        <div class="tm-card" onclick="switchTab('withdraw')"><div class="tm-icon">💸</div><div><div class="tm-title">Withdraw</div><div class="tm-sub">Cash out</div></div></div>
+      </div>
+
+      <div class="list-card">
+        <div class="list-row" onclick="showToast('1 new announcement')"><span>🔔 Notification</span><span class="badge-new">1 new ›</span></div>
+        <div class="list-row" onclick="showToast('No gifts available')"><span>🎁 Gifts</span><span>›</span></div>
+        <div class="list-row" onclick="showToast('Password change option')"><span>🔑 Change Password</span><span>›</span></div>
+        <div class="list-row" onclick="setLang(currentLang==='en'?'bn':'en')"><span>🌐 Language</span><span id="prof-lang-lbl">English ›</span></div>
+      </div>
+
+      <div class="service-grid-card">
+        <div style="font-size:14px; font-weight:800;">Service center</div>
+        <div class="sg-grid">
+          <div class="sg-item" onclick="showToast('Settings')"><div class="sg-icon">⚙️</div><div class="sg-lbl">Settings</div></div>
+          <div class="sg-item" onclick="openTgModal()"><div class="sg-icon">🎧</div><div class="sg-lbl">Live Chat</div></div>
+          <div class="sg-item" onclick="openTgModal()"><div class="sg-icon">✈</div><div class="sg-lbl">Announcement</div></div>
+          <div class="sg-item" onclick="openTgModal()"><div class="sg-icon">📞</div><div class="sg-lbl">Customer Svc</div></div>
+          <div class="sg-item" onclick="switchTab('product')"><div class="sg-icon">👑</div><div class="sg-lbl">VIP Club</div></div>
+          <div class="sg-item" onclick="switchTab('referral')"><div class="sg-icon">👥</div><div class="sg-lbl">Referral Hub</div></div>
+        </div>
+      </div>
+
+      <button class="logout-btn" onclick="logoutAll()">🚪 Log out</button>
+    </section>
+
+    <!-- DEPOSIT SUB-PAGE (ONLY NAGAD: 01773170184) -->
+    <section id="tab-deposit" class="tab-page">
+      <div class="sub-header">
+        <button class="back-btn" onclick="switchTab('profile')">‹ Back</button>
+        <div style="font-weight:900;">Deposit (Nagad Only)</div>
+        <div style="font-size:11px; color:var(--brand-red); font-weight:700;">History</div>
+      </div>
+      <div class="teal-card">
+        <div style="font-size:12px; opacity:0.9;">Cash Balance</div>
+        <div style="font-size:28px; font-weight:900; margin:4px 0;" id="dep-cash-bal">৳0.00</div>
+        <div style="font-size:11px; opacity:0.85;">Locked Bonus (Unlocks on 1st Deposit): ৳160</div>
+      </div>
+
+      <div class="m-card active nagad" style="margin-bottom:12px;">নগদ (Nagad) Official Send Money</div>
+      <div class="copy-box">
+        <div>
+          <div style="font-size:11px; color:#6b7280;">Send Money Number (Nagad)</div>
+          <div style="font-size:18px; font-weight:900;" id="nagad-num">01773170184</div>
+        </div>
+        <button class="back-btn" onclick="copyText('01773170184', 'Nagad number copied!')">Copy</button>
+      </div>
+
+      <div class="form-label">Select Deposit Amount</div>
+      <div class="amt-grid">
+        <div class="amt-chip" onclick="setDepAmt(600, this)">৳600</div>
+        <div class="amt-chip" onclick="setDepAmt(1200, this)">৳1200</div>
+        <div class="amt-chip" onclick="setDepAmt(3000, this)">৳3K</div>
+        <div class="amt-chip" onclick="setDepAmt(6000, this)">৳6K</div>
+        <div class="amt-chip" onclick="setDepAmt(14000, this)">৳14K</div>
+        <div class="amt-chip" onclick="setDepAmt(22000, this)">৳22K</div>
+      </div>
+
+      <form onsubmit="submitDeposit(event)">
+        <div class="form-group">
+          <label class="form-label">Amount (BDT ৳)</label>
+          <input type="number" id="dep-amount" class="form-input" placeholder="Enter amount (min 400)" min="400" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Transaction ID (TrxID)</label>
+          <input type="text" id="dep-trx" class="form-input" placeholder="Enter Nagad TrxID" required />
+        </div>
+        <button type="submit" class="btn-main">Submit Deposit Request</button>
+      </form>
+    </section>
+
+    <!-- WITHDRAW SUB-PAGE -->
+    <section id="tab-withdraw" class="tab-page">
+      <div class="sub-header">
+        <button class="back-btn" onclick="switchTab('profile')">‹ Back</button>
+        <div style="font-weight:900;">Withdraw</div>
+        <div style="font-size:11px; color:var(--brand-red); font-weight:700;">History</div>
+      </div>
+      <div class="teal-card">
+        <div style="font-size:12px; opacity:0.9;">Withdrawable Cash Balance</div>
+        <div style="font-size:28px; font-weight:900; margin:4px 0;" id="wd-cash-bal">৳0.00</div>
+      </div>
+
+      <div class="method-row">
+        <div class="m-card active nagad" id="wd-m-nagad" onclick="selectWdMethod('Nagad')">Nagad</div>
+        <div class="m-card" id="wd-m-bkash" onclick="selectWdMethod('bKash')">bKash</div>
+      </div>
+
+      <div class="amt-grid">
+        <div class="amt-chip" onclick="document.getElementById('wd-amount').value=160">160</div>
+        <div class="amt-chip" onclick="document.getElementById('wd-amount').value=500">500</div>
+        <div class="amt-chip" onclick="document.getElementById('wd-amount').value=1000">1K</div>
+        <div class="amt-chip" onclick="document.getElementById('wd-amount').value=2500">2.5K</div>
+        <div class="amt-chip" onclick="document.getElementById('wd-amount').value=5000">5K</div>
+        <div class="amt-chip" onclick="document.getElementById('wd-amount').value=10000">10K</div>
+      </div>
+
+      <form onsubmit="submitWithdraw(event)">
+        <div class="form-group">
+          <label class="form-label" id="wd-num-lbl">Your Nagad Account Number</label>
+          <input type="tel" id="wd-number" class="form-input" placeholder="01XXXXXXXXX" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Withdrawal Amount (৳)</label>
+          <input type="number" id="wd-amount" class="form-input" placeholder="Enter amount" min="160" required />
+        </div>
+        <button type="submit" class="btn-main">Submit Withdraw Request</button>
+      </form>
+    </section>
+
+    <a href="https://t.me/+ELOA-j2Yen80Mjhl" target="_blank" class="live-chat-btn">🎧 Live Chat</a>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" id="nav-home" onclick="switchTab('home')"><span class="nav-icon">🏠</span><span>Home</span></button>
+      <button class="nav-btn" id="nav-product" onclick="switchTab('product')"><span class="nav-icon">📦</span><span>Product</span></button>
+      <button class="nav-btn" id="nav-referral" onclick="switchTab('referral')"><span class="nav-icon">👥</span><span>Referral</span></button>
+      <button class="nav-btn" id="nav-profile" onclick="switchTab('profile')"><span class="nav-icon">👤</span><span>Profile</span></button>
+    </nav>
+  </div>
+
+  <script>
+    const ADMIN_EMAIL = 'mrajuan203@gmail.com';
+    const ADMIN_PASS = 'Robiul11554';
+
+    const KTM_PRODUCTS = [
+      { id: 1, pkg: 'Package 01', name: 'KTM Duke 125 Starter', days: 30, price: 600, daily: 60, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/KTM_125_Duke_2017.jpg/640px-KTM_125_Duke_2017.jpg' },
+      { id: 2, pkg: 'Package 02', name: 'KTM Duke 200 Edition', days: 45, price: 1200, daily: 125, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/KTM_Duke_200.jpg/640px-KTM_Duke_200.jpg' },
+      { id: 3, pkg: 'Package 03', name: 'KTM RC 200 Sport', days: 70, price: 3000, daily: 333, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/KTM_RC_200.jpg/640px-KTM_RC_200.jpg' },
+      { id: 4, pkg: 'Package 04', name: 'KTM Duke 250 Pro', days: 80, price: 6000, daily: 651, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/KTM_Duke_250.jpg/640px-KTM_Duke_250.jpg' },
+      { id: 5, pkg: 'Package 05', name: 'KTM RC 390 Track', days: 90, price: 14000, daily: 1500, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/KTM_RC_390.jpg/640px-KTM_RC_390.jpg' },
+      { id: 6, pkg: 'Package 06', name: 'KTM 390 Adventure', days: 90, price: 18000, daily: 1800, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/KTM_390_Adventure.jpg/640px-KTM_390_Adventure.jpg' },
+      { id: 7, pkg: 'Package 07', name: 'KTM 790 Duke Beast', days: 90, price: 22000, daily: 2400, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/KTM_790_Duke.jpg/640px-KTM_790_Duke.jpg' },
+      { id: 8, pkg: 'Package 08', name: 'KTM 1290 Super Duke', days: 90, price: 29000, daily: 3700, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/KTM_1290_Super_Duke_R.jpg/640px-KTM_1290_Super_Duke_R.jpg' }
+    ];
+
+    let currentLang = 'en';
+    let wdMethod = 'Nagad';
+    let currentAdminTab = 'dep';
+
+    function getDB() {
+      return JSON.parse(localStorage.getItem('ktm_db_v1') || JSON.stringify({ users: [], deposits: [], withdraws: [] }));
+    }
+    function saveDB(db) { localStorage.setItem('ktm_db_v1', JSON.stringify(db)); }
+    function getSession() { return JSON.parse(localStorage.getItem('ktm_session_v1') || 'null'); }
+
+    // 1. Splash -> Auth
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlRef = new URLSearchParams(window.location.search).get('ref');
+      if (urlRef) document.getElementById('signup-ref').value = urlRef;
+
+      let p = 0;
+      const t = setInterval(() => {
+        p += Math.floor(Math.random() * 16) + 8;
+        if (p >= 100) {
+          p = 100;
+          clearInterval(t);
+          document.getElementById('progress-fill').style.width = '100%';
+          document.getElementById('splash-percent').textContent = '100%';
+          setTimeout(() => {
+            document.getElementById('splash-screen').classList.add('hide');
+            document.getElementById('auth-screen').classList.add('show');
+          }, 300);
+        } else {
+          document.getElementById('progress-fill').style.width = p + '%';
+          document.getElementById('splash-percent').textContent = p + '%';
+        }
+      }, 120);
+
+      renderProducts();
+    });
+
+    function switchAuthTab(mode) {
+      document.getElementById('tab-btn-login').classList.toggle('active', mode === 'login');
+      document.getElementById('tab-btn-signup').classList.toggle('active', mode === 'signup');
+      document.getElementById('form-login').classList.toggle('active', mode === 'login');
+      document.getElementById('form-signup').classList.toggle('active', mode === 'signup');
+    }
+
+    // 2. Sign Up with Referral Tracking
+    function handleSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById('signup-name').value.trim();
+      const phone = document.getElementById('signup-phone').value.trim();
+      const pass = document.getElementById('signup-pass').value;
+      const refBy = document.getElementById('signup-ref').value.trim().toUpperCase();
+
+      const db = getDB();
+      if (db.users.find(u => u.phone === phone)) return showToast('This number is already registered!');
+
+      const uid = 'ktm_' + Math.floor(1000 + Math.random() * 9000);
+      const refCode = 'KTM' + Math.floor(1000 + Math.random() * 9000);
+      const newUser = { uid, name, phone, pass, refCode, refBy, balance: 0, promo: 160, deposits: 0, withdraws: 0, plans: 0, refCount: 0, refComm: 0, lastLogin: new Date().toLocaleString() };
+
+      if (refBy) {
+        const parent = db.users.find(u => u.refCode === refBy);
+        if (parent) parent.refCount += 1;
+      }
+
+      db.users.push(newUser);
+      saveDB(db);
+      localStorage.setItem('ktm_session_v1', JSON.stringify(phone));
+      enterApp();
+      showToast('Account created successfully!');
+    }
+
+    // 3. Login (Admin OR User)
+    function handleLogin(e) {
+      e.preventDefault();
+      const userVal = document.getElementById('login-user').value.trim();
+      const passVal = document.getElementById('login-pass').value;
+
+      if (userVal.toLowerCase() === ADMIN_EMAIL && passVal === ADMIN_PASS) {
+        document.getElementById('auth-screen').classList.remove('show');
+        document.getElementById('admin-screen').classList.add('show');
+        renderAdmin();
+        return;
+      }
+
+      const db = getDB();
+      let u = db.users.find(x => (x.phone === userVal || x.uid === userVal) && x.pass === passVal);
+      if (!u) {
+        // ডেমো হিসেবে নতুন ইউজার হলে অটো ঢোকার সুযোগ না দিয়ে এরর দেখানো
+        return showToast('Invalid phone or password! Please Sign Up first.');
+      }
+      u.lastLogin = new Date().toLocaleString();
+      saveDB(db);
+      localStorage.setItem('ktm_session_v1', JSON.stringify(u.phone));
+      enterApp();
+    }
+
+    function enterApp() {
+      document.getElementById('auth-screen').classList.remove('show');
+      document.getElementById('admin-screen').classList.remove('show');
+      document.getElementById('main-app').classList.add('show');
+      renderUserData();
+      openTgModal();
+    }
+
+    function logoutAll() {
+      localStorage.removeItem('ktm_session_v1');
+      document.getElementById('main-app').classList.remove('show');
+      document.getElementById('admin-screen').classList.remove('show');
+      document.getElementById('auth-screen').classList.add('show');
+    }
+
+    function renderUserData() {
+      const phone = getSession();
+      const db = getDB();
+      const u = db.users.find(x => x.phone === phone);
+      if (!u) return;
+
+      document.getElementById('home-bal').textContent = '৳' + (u.balance + u.promo).toFixed(2);
+      document.getElementById('home-sub').textContent = `Cash Balance: ৳${u.balance} • Promo: ৳${u.promo}`;
+      document.getElementById('home-dep').textContent = '৳' + u.deposits;
+      document.getElementById('home-wd').textContent = '৳' + u.withdraws;
+      document.getElementById('home-plans').textContent = u.plans;
+
+      document.getElementById('prof-username').textContent = u.name.toUpperCase();
+      document.getElementById('prof-uid').textContent = u.uid;
+      document.getElementById('prof-last-login').textContent = 'Last login: ' + u.lastLogin;
+      document.getElementById('prof-bal').textContent = '৳' + (u.balance + u.promo).toFixed(2);
+      document.getElementById('prof-wd-bal').textContent = '৳' + u.balance.toFixed(2) + ' ›';
+      document.getElementById('prof-ref-code').textContent = u.refCode;
+      document.getElementById('dep-cash-bal').textContent = '৳' + u.balance.toFixed(2);
+      document.getElementById('wd-cash-bal').textContent = '৳' + u.balance.toFixed(2);
+
+      document.getElementById('ref-count').textContent = u.refCount;
+      document.getElementById('ref-friends').textContent = u.refCount;
+      document.getElementById('ref-comm').textContent = '৳' + u.refComm;
+      document.getElementById('ref-comm-2').textContent = '৳' + u.refComm;
+      const base = window.location.origin + window.location.pathname;
+      document.getElementById('my-ref-link').textContent = `${base}?ref=${u.refCode}`;
+    }
+
+    function renderProducts() {
+      const makeCard = (p) => `
+        <div class="p-card">
+          <span class="p-pkg-tag">${p.pkg}</span>
+          <img class="p-img" src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/320x200/ff5500/ffffff?text=KTM+BIKE'" />
+          <div class="p-name">${p.name}</div>
+          <div class="p-meta">${p.days} Days Service Package</div>
+          <div class="p-bottom">
+            <span class="p-price">৳${p.price.toLocaleString()}</span>
+            <span class="p-daily">+৳${p.daily}/d</span>
+          </div>
+          <button class="p-buy-btn" onclick="buyPlan(${p.price})">Buy Now</button>
+        </div>`;
+      document.getElementById('home-product-grid').innerHTML = KTM_PRODUCTS.slice(0, 4).map(makeCard).join('');
+      document.getElementById('all-product-grid').innerHTML = KTM_PRODUCTS.map(makeCard).join('');
+    }
+
+    function buyPlan(price) {
+      const db = getDB();
+      const u = db.users.find(x => x.phone === getSession());
+      if (!u) return;
+      if (u.balance < price) return showToast('Insufficient Cash Balance! Please Deposit.');
+      u.balance -= price;
+      u.plans += 1;
+      saveDB(db);
+      renderUserData();
+      showToast('KTM Bike Package activated!');
+    }
+
+    // 4. Deposit & Withdraw Requests -> Admin Panel
+    function setDepAmt(amt, el) {
+      document.getElementById('dep-amount').value = amt;
+      document.querySelectorAll('#tab-deposit .amt-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function submitDeposit(e) {
+      e.preventDefault();
+      const amt = Number(document.getElementById('dep-amount').value);
+      const trx = document.getElementById('dep-trx').value.trim();
+      const db = getDB();
+      const u = db.users.find(x => x.phone === getSession());
+      if (!u) return;
+
+      db.deposits.unshift({ id: Date.now(), userPhone: u.phone, userName: u.name, method: 'Nagad', amount: amt, trx, status: 'Pending', time: new Date().toLocaleString() });
+      saveDB(db);
+      e.target.reset();
+      showToast('Deposit request sent to Admin!');
+    }
+
+    function selectWdMethod(m) {
+      wdMethod = m;
+      document.getElementById('wd-m-nagad').className = 'm-card' + (m === 'Nagad' ? ' active nagad' : '');
+      document.getElementById('wd-m-bkash').className = 'm-card' + (m === 'bKash' ? ' active bkash' : '');
+      document.getElementById('wd-num-lbl').textContent = `Your ${m} Account Number`;
+    }
+
+    function submitWithdraw(e) {
+      e.preventDefault();
+      const num = document.getElementById('wd-number').value.trim();
+      const amt = Number(document.getElementById('wd-amount').value);
+      const db = getDB();
+      const u = db.users.find(x => x.phone === getSession());
+      if (!u) return;
+      if (u.balance < amt) return showToast('Insufficient withdrawable balance!');
+
+      u.balance -= amt;
+      db.withdraws.unshift({ id: Date.now(), userPhone: u.phone, userName: u.name, method: wdMethod, number: num, amount: amt, status: 'Pending', time: new Date().toLocaleString() });
+      saveDB(db);
+      renderUserData();
+      e.target.reset();
+      showToast('Withdraw request sent to Admin!');
+    }
+
+    // 5. Admin Functions
+    function switchAdminTab(t) {
+      currentAdminTab = t;
+      document.getElementById('a-tab-dep').classList.toggle('active', t === 'dep');
+      document.getElementById('a-tab-wd').classList.toggle('active', t === 'wd');
+      renderAdmin();
+    }
+
+    function renderAdmin() {
+      const db = getDB();
+      document.getElementById('adm-users-cnt').textContent = db.users.length;
+      document.getElementById('adm-dep-cnt').textContent = db.deposits.filter(d => d.status === 'Pending').length;
+      document.getElementById('adm-wd-cnt').textContent = db.withdraws.filter(w => w.status === 'Pending').length;
+
+      const listEl = document.getElementById('admin-list');
+      const items = currentAdminTab === 'dep' ? db.deposits : db.withdraws;
+      if (!items.length) {
+        listEl.innerHTML = `<div class="req-card" style="text-align:center;">No requests yet.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(it => `
+        <div class="req-card ${it.status.toLowerCase()}">
+          <div style="display:flex; justify-content:space-between; font-weight:800;">
+            <span>${it.userName} (${it.userPhone})</span>
+            <span>৳${it.amount}</span>
+          </div>
+          <div style="font-size:12px; color:#555; margin-top:4px;">
+            Method: ${it.method} | ${currentAdminTab === 'dep' ? 'TrxID: ' + it.trx : 'Number: ' + it.number}
+          </div>
+          <div style="font-size:11px; color:#888;">Status: <b>${it.status}</b> • ${it.time}</div>
+          ${it.status === 'Pending' ? `
+            <div class="req-actions">
+              <button class="btn-approve" onclick="processReq('${currentAdminTab}', ${it.id}, 'Approved')">Approve</button>
+              <button class="btn-reject" onclick="processReq('${currentAdminTab}', ${it.id}, 'Rejected')">Reject</button>
+            </div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function processReq(type, id, action) {
+      const db = getDB();
+      const arr = type === 'dep' ? db.deposits : db.withdraws;
+      const item = arr.find(x => x.id === id);
+      if (!item || item.status !== 'Pending') return;
+      item.status = action;
+
+      const u = db.users.find(x => x.phone === item.userPhone);
+      if (type === 'dep' && action === 'Approved' && u) {
+        u.balance += item.amount;
+        u.deposits += item.amount;
+        // 3-Level Referral Commission (25%, 3%, 1%)
+        const l1 = u.refBy ? db.users.find(x => x.refCode === u.refBy) : null;
+        if (l1) { const c1 = Math.round(item.amount * 0.25); l1.balance += c1; l1.refComm += c1;
+          const l2 = l1.refBy ? db.users.find(x => x.refCode === l1.refBy) : null;
+          if (l2) { const c2 = Math.round(item.amount * 0.03); l2.balance += c2; l2.refComm += c2;
+            const l3 = l2.refBy ? db.users.find(x => x.refCode === l2.refBy) : null;
+            if (l3) { const c3 = Math.round(item.amount * 0.01); l3.balance += c3; l3.refComm += c3; }
+          }
+        }
+      }
+      if (type === 'wd' && u) {
+        if (action === 'Approved') u.withdraws += item.amount;
+        if (action === 'Rejected') u.balance += item.amount;
+      }
+
+      saveDB(db);
+      renderAdmin();
+      showToast(`${type.toUpperCase()} ${action}`);
+    }
+
+    // 6. UI Helpers
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      const nav = document.getElementById('nav-' + tab);
+      if (nav) nav.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openTgModal() { document.getElementById('tg-modal').classList.add('show'); }
+    function closeTgModal() { document.getElementById('tg-modal').classList.remove('show'); }
+    function setLang(l) {
+      currentLang = l;
+      document.getElementById('btn-en').classList.toggle('active', l === 'en');
+      document.getElementById('btn-bn').classList.toggle('active', l === 'bn');
+      document.getElementById('prof-lang-lbl').textContent = (l === 'en' ? 'English ›' : 'বাংলা ›');
+      document.querySelectorAll('[data-en]').forEach(el => el.textContent = el.getAttribute('data-' + l));
+    }
+    function copyText(txt, msg) { navigator.clipboard?.writeText(txt); showToast(msg); }
+    function copyUid() { copyText(document.getElementById('prof-uid').textContent, 'UID copied!'); }
+    function copyRefLink() { copyText(document.getElementById('my-ref-link').textContent, 'Referral link copied!'); }
+    function showToast(m) {
+      const t = document.getElementById('toast');
+      t.textContent = m; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>
