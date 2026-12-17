@@ -40,7 +40,7 @@
       min-height: 100vh;
       background: var(--bg-cream);
       position: relative;
-      padding-bottom: 86px;
+      padding-bottom: 88px;
       box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
       overflow-x: hidden;
       display: none;
@@ -228,6 +228,17 @@
       color: #fff; font-size: 11px; font-weight: 800; cursor: pointer;
     }
 
+    /* ================= MY PRODUCTS & 24H TIMER ================= */
+    .my-prod-card {
+      background: #fff; border: 1px solid var(--border-soft); border-radius: 18px;
+      padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow-soft);
+    }
+    .timer-badge {
+      display: inline-block; background: #fff3e6; color: var(--brand-red);
+      border: 1px solid rgba(255,85,0,0.25); padding: 5px 10px; border-radius: 10px;
+      font-size: 12px; font-weight: 900; margin-top: 8px; font-variant-numeric: tabular-nums;
+    }
+
     /* ================= REFERRAL PAGE ================= */
     .ref-tabs { display: grid; grid-template-columns: 1fr 1fr; background: #b81414; border-radius: 14px 14px 0 0; overflow: hidden; margin-top: 12px; }
     .ref-tab { padding: 10px; border: none; background: transparent; color: rgba(255,255,255,0.8); font-weight: 700; font-size: 12px; cursor: pointer; }
@@ -306,7 +317,7 @@
       background: #fff; color: var(--brand-red); font-size: 14px; font-weight: 800; cursor: pointer; margin-bottom: 12px;
     }
 
-    /* ================= DEPOSIT, WITHDRAW, GIFT CODE & HISTORY ================= */
+    /* ================= DEPOSIT, WITHDRAW, GIFT CODE & TRANSACTION ================= */
     .sub-header { display: flex; justify-content: space-between; align-items: center; padding: 6px 0 12px; }
     .back-btn { background: #fff; border: 1px solid var(--border-soft); border-radius: 10px; padding: 6px 12px; font-weight: 800; cursor: pointer; }
     .teal-card {
@@ -332,7 +343,7 @@
     .m-card.active.bkash { border-color: var(--bkash); background: #fff0f6; color: var(--bkash); }
 
     .hist-box { background: #fff; border: 1px solid var(--border-soft); border-radius: 16px; padding: 12px; margin-top: 14px; }
-    .hist-item { padding: 8px 0; border-bottom: 1px solid #f3f4f6; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .hist-item { padding: 9px 0; border-bottom: 1px solid #f3f4f6; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
     .hist-item:last-child { border-bottom: none; }
     .st-pending { color: #d97706; font-weight: 800; }
     .st-approved { color: #16a34a; font-weight: 800; }
@@ -534,7 +545,7 @@
         <div class="q-btn" onclick="switchTab('deposit')"><div class="q-icon">💳</div><div class="q-lbl">Deposit</div></div>
         <div class="q-btn" onclick="switchTab('withdraw')"><div class="q-icon">💸</div><div class="q-lbl">Withdraw</div></div>
         <div class="q-btn" onclick="switchTab('gift')"><div class="q-icon">🎁</div><div class="q-lbl">Gift Code</div></div>
-        <div class="q-btn" onclick="switchTab('product')"><div class="q-icon">👑</div><div class="q-lbl">VIP Panel</div></div>
+        <div class="q-btn" onclick="switchTab('my-products')"><div class="q-icon">🏍️</div><div class="q-lbl">My Products</div></div>
       </div>
 
       <div class="section-head">
@@ -548,6 +559,29 @@
     <section id="tab-product" class="tab-page">
       <div class="section-head"><div class="section-title">All KTM Bike Packages (01 – 08)</div></div>
       <div class="product-grid" id="all-product-grid"></div>
+    </section>
+
+    <!-- MY PRODUCTS TAB (24H TIMER + AUTO DAILY INCOME) -->
+    <section id="tab-my-products" class="tab-page">
+      <div class="sub-header">
+        <button class="back-btn" onclick="switchTab('profile')">‹ Back</button>
+        <div style="font-weight:900;">My Products (24h Timer)</div>
+        <div style="font-size:11px; color:var(--brand-red); font-weight:700;" id="my-prod-cnt">0 Active</div>
+      </div>
+      <div id="my-products-list"></div>
+    </section>
+
+    <!-- TRANSACTION HISTORY TAB (ALL TRANSACTIONS) -->
+    <section id="tab-transactions" class="tab-page">
+      <div class="sub-header">
+        <button class="back-btn" onclick="switchTab('profile')">‹ Back</button>
+        <div style="font-weight:900;">All Transactions</div>
+        <div style="font-size:11px; color:var(--brand-red); font-weight:700;">History</div>
+      </div>
+      <div class="hist-box" style="margin-top:0;">
+        <div style="font-weight:800; font-size:14px; margin-bottom:8px;">Deposit, Withdraw, Gift Bonus & Income</div>
+        <div id="all-tx-list"><div style="font-size:12px; color:#6b7280;">No transactions yet.</div></div>
+      </div>
     </section>
 
     <!-- REFERRAL TAB -->
@@ -618,12 +652,13 @@
 
       <div class="two-col-menu">
         <div class="tm-card" onclick="switchTab('product')"><div class="tm-icon">👑</div><div><div class="tm-title">VIP Products</div><div class="tm-sub">KTM bike plans</div></div></div>
-        <div class="tm-card" onclick="switchTab('deposit')"><div class="tm-icon">📄</div><div><div class="tm-title">Transaction</div><div class="tm-sub">My history</div></div></div>
+        <div class="tm-card" onclick="switchTab('transactions')"><div class="tm-icon">📄</div><div><div class="tm-title">Transaction</div><div class="tm-sub">My history</div></div></div>
         <div class="tm-card" onclick="switchTab('deposit')"><div class="tm-icon">💳</div><div><div class="tm-title">Deposit</div><div class="tm-sub">Nagad recharge</div></div></div>
         <div class="tm-card" onclick="switchTab('withdraw')"><div class="tm-icon">💸</div><div><div class="tm-title">Withdraw</div><div class="tm-sub">Cash out</div></div></div>
       </div>
 
       <div class="list-card">
+        <div class="list-row" onclick="switchTab('my-products')"><span>🏍️ My Products (24h Timer)</span><span>›</span></div>
         <div class="list-row" onclick="showToast('1 new announcement')"><span>🔔 Notification</span><span class="badge-new">1 new ›</span></div>
         <div class="list-row" onclick="switchTab('gift')"><span>🎁 Gifts</span><span>›</span></div>
         <div class="list-row" onclick="openPassModal()"><span>🔑 Change Password</span><span>›</span></div>
@@ -650,7 +685,7 @@
       <div class="sub-header">
         <button class="back-btn" onclick="switchTab('profile')">‹ Back</button>
         <div style="font-weight:900;">Deposit (Nagad Only)</div>
-        <div style="font-size:11px; color:var(--brand-red); font-weight:700;">History</div>
+        <div style="font-size:11px; color:var(--brand-red); font-weight:700;" onclick="switchTab('transactions')">History</div>
       </div>
       <div class="teal-card">
         <div style="font-size:12px; opacity:0.9;">Cash Balance</div>
@@ -700,7 +735,7 @@
       <div class="sub-header">
         <button class="back-btn" onclick="switchTab('profile')">‹ Back</button>
         <div style="font-weight:900;">Withdraw</div>
-        <div style="font-size:11px; color:var(--brand-red); font-weight:700;">History</div>
+        <div style="font-size:11px; color:var(--brand-red); font-weight:700;" onclick="switchTab('transactions')">History</div>
       </div>
       <div class="teal-card">
         <div style="font-size:12px; opacity:0.9;">Withdrawable Cash Balance</div>
@@ -783,6 +818,7 @@
   <script>
     const ADMIN_EMAIL = 'mrajuan203@gmail.com';
     const ADMIN_PASS = 'Robiul11554';
+    const DAY_MS = 24 * 60 * 60 * 1000;
 
     const KTM_PRODUCTS = [
       { id: 1, pkg: 'Package 01', name: 'KTM Duke 125 Starter', days: 30, price: 600, daily: 60, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/KTM_125_Duke_2017.jpg/640px-KTM_125_Duke_2017.jpg' },
@@ -799,22 +835,73 @@
     let wdMethod = 'Nagad';
     let currentAdminTab = 'dep';
 
-    function todayKey() {
-      return new Date().toISOString().slice(0, 10);
-    }
+    function todayKey() { return new Date().toISOString().slice(0, 10); }
 
     function getDB() {
       const def = {
         users: [],
         deposits: [],
         withdraws: [],
+        purchasedProducts: [],
         giftCodes: [{ code: 'KTM20', amount: 50, claims: {} }],
-        giftHistory: []
+        giftHistory: [],
+        transactions: []
       };
-      return JSON.parse(localStorage.getItem('ktm_db_v2') || JSON.stringify(def));
+      const db = JSON.parse(localStorage.getItem('ktm_db_v3') || JSON.stringify(def));
+      db.purchasedProducts = db.purchasedProducts || [];
+      db.giftCodes = db.giftCodes || [{ code: 'KTM20', amount: 50, claims: {} }];
+      db.giftHistory = db.giftHistory || [];
+      db.transactions = db.transactions || [];
+      return db;
     }
-    function saveDB(db) { localStorage.setItem('ktm_db_v2', JSON.stringify(db)); }
-    function getSession() { return JSON.parse(localStorage.getItem('ktm_session_v2') || 'null'); }
+    function saveDB(db) { localStorage.setItem('ktm_db_v3', JSON.stringify(db)); }
+    function getSession() { return JSON.parse(localStorage.getItem('ktm_session_v3') || 'null'); }
+
+    function addTx(db, userPhone, title, amount, type, status = 'Approved') {
+      db.transactions.unshift({
+        id: Date.now() + Math.random(),
+        userPhone, title, amount, type, status,
+        time: new Date().toLocaleString()
+      });
+    }
+
+    // Auto-credit every 24 hours for active purchased products
+    function process24hProductIncome() {
+      const db = getDB();
+      const now = Date.now();
+      let changed = false;
+
+      db.purchasedProducts.forEach(item => {
+        if (item.claimedDays >= item.days) return;
+        const elapsed = now - item.lastCycleAt;
+        if (elapsed >= DAY_MS) {
+          const cyclesPossible = Math.min(Math.floor(elapsed / DAY_MS), item.days - item.claimedDays);
+          if (cyclesPossible > 0) {
+            const totalGain = cyclesPossible * item.daily;
+            item.claimedDays += cyclesPossible;
+            item.lastCycleAt += cyclesPossible * DAY_MS;
+
+            const u = db.users.find(x => x.phone === item.userPhone);
+            if (u) {
+              u.balance += totalGain;
+              addTx(db, u.phone, `24h Return: ${item.name}`, `+৳${totalGain}`, 'Income', 'Approved');
+            }
+            changed = true;
+          }
+        }
+      });
+
+      if (changed) saveDB(db);
+    }
+
+    function formatRemaining(ms) {
+      if (ms <= 0) return '00h : 00m : 00s';
+      const totalSec = Math.floor(ms / 1000);
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${h}h : ${m}m : ${s}s`;
+    }
 
     // 1. Splash -> Auth
     window.addEventListener('DOMContentLoaded', () => {
@@ -840,6 +927,13 @@
       }, 100);
 
       renderProducts();
+      setInterval(() => {
+        if (getSession()) {
+          process24hProductIncome();
+          renderMyProductsTimers();
+          renderUserData();
+        }
+      }, 1000);
     });
 
     function switchAuthTab(mode) {
@@ -875,7 +969,7 @@
 
       db.users.push(newUser);
       saveDB(db);
-      localStorage.setItem('ktm_session_v2', JSON.stringify(phone));
+      localStorage.setItem('ktm_session_v3', JSON.stringify(phone));
       enterApp();
       showToast('Account created!');
     }
@@ -899,7 +993,7 @@
 
       u.lastLogin = new Date().toLocaleString();
       saveDB(db);
-      localStorage.setItem('ktm_session_v2', JSON.stringify(u.phone));
+      localStorage.setItem('ktm_session_v3', JSON.stringify(u.phone));
       enterApp();
     }
 
@@ -907,12 +1001,14 @@
       document.getElementById('auth-screen').classList.remove('show');
       document.getElementById('admin-screen').classList.remove('show');
       document.getElementById('main-app').classList.add('show');
+      process24hProductIncome();
       renderUserData();
+      renderMyProductsTimers();
       openTgModal();
     }
 
     function logoutAll() {
-      localStorage.removeItem('ktm_session_v2');
+      localStorage.removeItem('ktm_session_v3');
       document.getElementById('main-app').classList.remove('show');
       document.getElementById('admin-screen').classList.remove('show');
       document.getElementById('auth-screen').classList.add('show');
@@ -946,7 +1042,7 @@
       const base = window.location.origin + window.location.pathname;
       document.getElementById('my-ref-link').textContent = `${base}?ref=${u.refCode}`;
 
-      // User Deposit History with Approved / Rejected status
+      // Deposit History
       const myDeps = db.deposits.filter(d => d.userPhone === u.phone);
       document.getElementById('user-dep-history').innerHTML = myDeps.length ? myDeps.map(d => `
         <div class="hist-item">
@@ -955,7 +1051,7 @@
         </div>
       `).join('') : `<div style="font-size:12px; color:#6b7280;">No deposit history yet.</div>`;
 
-      // User Withdraw History with Approved / Rejected status
+      // Withdraw History
       const myWds = db.withdraws.filter(w => w.userPhone === u.phone);
       document.getElementById('user-wd-history').innerHTML = myWds.length ? myWds.map(w => `
         <div class="hist-item">
@@ -965,13 +1061,25 @@
       `).join('') : `<div style="font-size:12px; color:#6b7280;">No withdraw history yet.</div>`;
 
       // Gift History
-      const myGifts = (db.giftHistory || []).filter(g => g.userPhone === u.phone);
+      const myGifts = db.giftHistory.filter(g => g.userPhone === u.phone);
       document.getElementById('gift-history-list').innerHTML = myGifts.length ? myGifts.map(g => `
         <div class="hist-item">
           <div><b>${g.code}</b><br><span style="font-size:10px;color:#888;">${g.time}</span></div>
           <span class="st-approved">+৳${g.amount}</span>
         </div>
       `).join('') : `<div style="font-size:12px; color:#6b7280;">You have not redeemed any gift codes yet.</div>`;
+
+      // All Transactions Tab
+      const myTx = db.transactions.filter(t => t.userPhone === u.phone);
+      document.getElementById('all-tx-list').innerHTML = myTx.length ? myTx.map(t => `
+        <div class="hist-item">
+          <div><b>${t.title}</b> <span style="font-size:10px;color:#6b7280;">[${t.type}]</span><br><span style="font-size:10px;color:#888;">${t.time}</span></div>
+          <div style="text-align:right;">
+            <div style="font-weight:800;">${t.amount}</div>
+            <div class="st-${t.status.toLowerCase()}" style="font-size:10px;">${t.status}</div>
+          </div>
+        </div>
+      `).join('') : `<div style="font-size:12px; color:#6b7280;">No transactions yet.</div>`;
     }
 
     function renderProducts() {
@@ -985,22 +1093,74 @@
             <span class="p-price">৳${p.price.toLocaleString()}</span>
             <span class="p-daily">+৳${p.daily}/d</span>
           </div>
-          <button class="p-buy-btn" onclick="buyPlan(${p.price})">Buy Now</button>
+          <button class="p-buy-btn" onclick="buyPlan(${p.id})">Buy Now</button>
         </div>`;
       document.getElementById('home-product-grid').innerHTML = KTM_PRODUCTS.slice(0, 4).map(makeCard).join('');
       document.getElementById('all-product-grid').innerHTML = KTM_PRODUCTS.map(makeCard).join('');
     }
 
-    function buyPlan(price) {
+    function buyPlan(prodId) {
+      const prod = KTM_PRODUCTS.find(x => x.id === prodId);
+      if (!prod) return;
       const db = getDB();
       const u = db.users.find(x => x.phone === getSession());
       if (!u) return;
-      if (u.balance < price) return showToast('Insufficient Cash Balance! Please Deposit.');
-      u.balance -= price;
+      if (u.balance < prod.price) return showToast('Insufficient Cash Balance! Please Deposit.');
+
+      u.balance -= prod.price;
       u.plans += 1;
+
+      const now = Date.now();
+      db.purchasedProducts.unshift({
+        id: now + Math.random(),
+        userPhone: u.phone,
+        pkg: prod.pkg,
+        name: prod.name,
+        price: prod.price,
+        daily: prod.daily,
+        days: prod.days,
+        claimedDays: 0,
+        lastCycleAt: now
+      });
+
+      addTx(db, u.phone, `Bought ${prod.name}`, `-৳${prod.price}`, 'Package', 'Approved');
       saveDB(db);
       renderUserData();
-      showToast('KTM Bike Package activated!');
+      renderMyProductsTimers();
+      showToast(`${prod.name} added to My Products! 24h timer started.`);
+    }
+
+    function renderMyProductsTimers() {
+      const phone = getSession();
+      const db = getDB();
+      const mine = db.purchasedProducts.filter(x => x.userPhone === phone);
+      document.getElementById('my-prod-cnt').textContent = `${mine.length} Active`;
+
+      const el = document.getElementById('my-products-list');
+      if (!mine.length) {
+        el.innerHTML = `<div class="my-prod-card" style="text-align:center; color:#6b7280;">No KTM bike packages purchased yet.</div>`;
+        return;
+      }
+
+      const now = Date.now();
+      el.innerHTML = mine.map(item => {
+        const finished = item.claimedDays >= item.days;
+        const remMs = finished ? 0 : (item.lastCycleAt + DAY_MS) - now;
+        return `
+          <div class="my-prod-card">
+            <div style="display:flex; justify-content:space-between; font-weight:800;">
+              <span>${item.name} (${item.pkg})</span>
+              <span style="color:var(--brand-red);">+৳${item.daily}/24h</span>
+            </div>
+            <div style="font-size:12px; color:#6b7280; margin-top:4px;">
+              Progress: <b>${item.claimedDays} / ${item.days}</b> days credited
+            </div>
+            <div class="timer-badge">
+              ${finished ? 'Completed' : 'Next Auto Income In: ' + formatRemaining(remMs)}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     // 4. Deposit & Withdraw
@@ -1019,7 +1179,9 @@
       const u = db.users.find(x => x.phone === getSession());
       if (!u) return;
 
-      db.deposits.unshift({ id: Date.now(), userPhone: u.phone, userName: u.name, method: 'Nagad', amount: amt, trx, status: 'Pending', time: new Date().toLocaleString() });
+      const depId = Date.now();
+      db.deposits.unshift({ id: depId, userPhone: u.phone, userName: u.name, method: 'Nagad', amount: amt, trx, status: 'Pending', time: new Date().toLocaleString() });
+      db.transactions.unshift({ id: depId, userPhone: u.phone, title: `Deposit (${trx})`, amount: `+৳${amt}`, type: 'Deposit', status: 'Pending', time: new Date().toLocaleString() });
       saveDB(db);
       renderUserData();
       e.target.reset();
@@ -1042,8 +1204,10 @@
       if (!u) return;
       if (u.balance < amt) return showToast('Insufficient withdrawable balance!');
 
+      const wdId = Date.now();
       u.balance -= amt;
-      db.withdraws.unshift({ id: Date.now(), userPhone: u.phone, userName: u.name, method: wdMethod, number: num, amount: amt, status: 'Pending', time: new Date().toLocaleString() });
+      db.withdraws.unshift({ id: wdId, userPhone: u.phone, userName: u.name, method: wdMethod, number: num, amount: amt, status: 'Pending', time: new Date().toLocaleString() });
+      db.transactions.unshift({ id: wdId, userPhone: u.phone, title: `Withdraw (${wdMethod}: ${num})`, amount: `-৳${amt}`, type: 'Withdraw', status: 'Pending', time: new Date().toLocaleString() });
       saveDB(db);
       renderUserData();
       e.target.reset();
@@ -1058,7 +1222,7 @@
       const u = db.users.find(x => x.phone === getSession());
       if (!u) return;
 
-      const gc = (db.giftCodes || []).find(g => g.code === codeVal);
+      const gc = db.giftCodes.find(g => g.code === codeVal);
       if (!gc) return showToast('Invalid gift code!');
 
       const day = todayKey();
@@ -1070,8 +1234,8 @@
 
       gc.claims[day].push(u.phone);
       u.balance += gc.amount;
-      db.giftHistory = db.giftHistory || [];
       db.giftHistory.unshift({ userPhone: u.phone, code: gc.code, amount: gc.amount, time: new Date().toLocaleString() });
+      addTx(db, u.phone, `Gift Code: ${gc.code}`, `+৳${gc.amount}`, 'Gift Bonus', 'Approved');
 
       saveDB(db);
       renderUserData();
@@ -1164,7 +1328,7 @@
         `).join('');
       } else if (currentAdminTab === 'gift') {
         const day = todayKey();
-        const codesHtml = (db.giftCodes || []).map(g => {
+        const codesHtml = db.giftCodes.map(g => {
           const usedToday = (g.claims && g.claims[day]) ? g.claims[day].length : 0;
           return `
             <div class="req-card">
@@ -1205,6 +1369,8 @@
 
       db.deposits.forEach(d => { if (d.userPhone === oldPhone) d.userPhone = u.phone; });
       db.withdraws.forEach(w => { if (w.userPhone === oldPhone) w.userPhone = u.phone; });
+      db.transactions.forEach(t => { if (t.userPhone === oldPhone) t.userPhone = u.phone; });
+      db.purchasedProducts.forEach(p => { if (p.userPhone === oldPhone) p.userPhone = u.phone; });
 
       saveDB(db);
       renderAdmin();
@@ -1217,7 +1383,6 @@
       if (!code || !amount || amount <= 0) return showToast('Enter valid code and amount!');
 
       const db = getDB();
-      db.giftCodes = db.giftCodes || [];
       if (db.giftCodes.find(x => x.code === code)) return showToast('Code already exists!');
 
       db.giftCodes.unshift({ code, amount, claims: {} });
@@ -1233,6 +1398,10 @@
       if (!item || item.status !== 'Pending') return;
       item.status = action;
 
+      // Sync status in user transaction history
+      const tx = db.transactions.find(t => t.id === id);
+      if (tx) tx.status = action;
+
       const u = db.users.find(x => x.phone === item.userPhone);
       if (type === 'dep' && action === 'Approved' && u) {
         u.balance += item.amount;
@@ -1242,14 +1411,17 @@
         if (l1) {
           const c1 = Math.round(item.amount * 0.25);
           l1.balance += c1; l1.refComm += c1;
+          addTx(db, l1.phone, `Level 1 Ref (25%) from ${u.name}`, `+৳${c1}`, 'Referral', 'Approved');
           const l2 = l1.refBy ? db.users.find(x => x.refCode === l1.refBy) : null;
           if (l2) {
             const c2 = Math.round(item.amount * 0.03);
             l2.balance += c2; l2.refComm += c2;
+            addTx(db, l2.phone, `Level 2 Ref (3%) from ${u.name}`, `+৳${c2}`, 'Referral', 'Approved');
             const l3 = l2.refBy ? db.users.find(x => x.refCode === l2.refBy) : null;
             if (l3) {
               const c3 = Math.round(item.amount * 0.01);
               l3.balance += c3; l3.refComm += c3;
+              addTx(db, l3.phone, `Level 3 Ref (1%) from ${u.name}`, `+৳${c3}`, 'Referral', 'Approved');
             }
           }
         }
@@ -1271,7 +1443,9 @@
       document.getElementById('tab-' + tab).classList.add('active');
       const nav = document.getElementById('nav-' + tab);
       if (nav) nav.classList.add('active');
+      process24hProductIncome();
       renderUserData();
+      renderMyProductsTimers();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function openTgModal() { document.getElementById('tg-modal').classList.add('show'); }
