@@ -215,7 +215,7 @@
       font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; margin-bottom: 6px;
     }
     .p-img {
-      width: 100%; height: 92px; object-fit: cover; border-radius: 12px; background: #f3f4f6; margin-bottom: 8px;
+      width: 100%; height: 92px; object-fit: contain; border-radius: 12px; background: #ffffff; margin-bottom: 8px;
     }
     .p-name { font-size: 13px; font-weight: 800; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .p-meta { font-size: 10px; color: var(--text-muted); margin-bottom: 8px; }
@@ -442,7 +442,7 @@
     <div class="admin-header">
       <div>
         <div style="font-size:18px; font-weight:900;">KTM Admin Panel</div>
-        <div style="font-size:11px; opacity:0.8;">mrajuan203@gmail.com</div>
+        <div style="font-size:11px; opacity:0.8;">mrajuan203@gmail.com • Cloud Sync</div>
       </div>
       <button class="back-btn" onclick="logoutAll()" style="background:#ef4444; color:#fff; border:none;">Log Out</button>
     </div>
@@ -561,7 +561,7 @@
       <div class="product-grid" id="all-product-grid"></div>
     </section>
 
-    <!-- MY PRODUCTS TAB (24H TIMER + AUTO DAILY INCOME) -->
+    <!-- MY PRODUCTS TAB -->
     <section id="tab-my-products" class="tab-page">
       <div class="sub-header">
         <button class="back-btn" onclick="switchTab('profile')">‹ Back</button>
@@ -571,7 +571,7 @@
       <div id="my-products-list"></div>
     </section>
 
-    <!-- TRANSACTION HISTORY TAB (ALL TRANSACTIONS) -->
+    <!-- TRANSACTION HISTORY TAB -->
     <section id="tab-transactions" class="tab-page">
       <div class="sub-header">
         <button class="back-btn" onclick="switchTab('profile')">‹ Back</button>
@@ -632,7 +632,7 @@
         <div style="font-size:12px; color:#6b7280;">Total balance</div>
         <div style="display:flex; align-items:center; gap:10px; margin:4px 0 14px;">
           <span style="font-size:28px; font-weight:900;" id="prof-bal">৳160.00</span>
-          <button onclick="renderUserData()" style="border:none; background:#fff3e6; padding:5px 8px; border-radius:8px; cursor:pointer;">🔄</button>
+          <button onclick="syncFromFirebase().then(()=>renderUserData())" style="border:none; background:#fff3e6; padding:5px 8px; border-radius:8px; cursor:pointer;">🔄</button>
         </div>
         <div class="quick-grid" style="margin-bottom:0;">
           <div class="q-btn" onclick="switchTab('deposit')"><div class="q-icon">👛</div><div class="q-lbl">Wallet</div></div>
@@ -680,7 +680,7 @@
       <button class="logout-btn" onclick="logoutAll()">🚪 Log out</button>
     </section>
 
-    <!-- DEPOSIT SUB-PAGE (NAGAD ONLY: 01773170184, MIN 600) -->
+    <!-- DEPOSIT SUB-PAGE -->
     <section id="tab-deposit" class="tab-page">
       <div class="sub-header">
         <button class="back-btn" onclick="switchTab('profile')">‹ Back</button>
@@ -774,7 +774,7 @@
       </div>
     </section>
 
-    <!-- GIFT CODE PAGE (20 USERS PER DAY LIMIT) -->
+    <!-- GIFT CODE PAGE -->
     <section id="tab-gift" class="tab-page">
       <div class="sub-header">
         <button class="back-btn" onclick="switchTab('home')">‹ Back</button>
@@ -819,42 +819,76 @@
     const ADMIN_EMAIL = 'mrajuan203@gmail.com';
     const ADMIN_PASS = 'Robiul11554';
     const DAY_MS = 24 * 60 * 60 * 1000;
+    const FB_DB_URL = 'https://ktm-bike-94fcd-default-rtdb.firebaseio.com/ktm_db_v3.json';
+    const BIKE_IMG = 'ktm-bike.jpg';
 
     const KTM_PRODUCTS = [
-      { id: 1, pkg: 'Package 01', name: 'KTM Duke 125 Starter', days: 30, price: 600, daily: 60, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/KTM_125_Duke_2017.jpg/640px-KTM_125_Duke_2017.jpg' },
-      { id: 2, pkg: 'Package 02', name: 'KTM Duke 200 Edition', days: 45, price: 1200, daily: 125, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/KTM_Duke_200.jpg/640px-KTM_Duke_200.jpg' },
-      { id: 3, pkg: 'Package 03', name: 'KTM RC 200 Sport', days: 70, price: 3000, daily: 333, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/KTM_RC_200.jpg/640px-KTM_RC_200.jpg' },
-      { id: 4, pkg: 'Package 04', name: 'KTM Duke 250 Pro', days: 80, price: 6000, daily: 651, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/KTM_Duke_250.jpg/640px-KTM_Duke_250.jpg' },
-      { id: 5, pkg: 'Package 05', name: 'KTM RC 390 Track', days: 90, price: 14000, daily: 1500, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/KTM_RC_390.jpg/640px-KTM_RC_390.jpg' },
-      { id: 6, pkg: 'Package 06', name: 'KTM 390 Adventure', days: 90, price: 18000, daily: 1800, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/KTM_390_Adventure.jpg/640px-KTM_390_Adventure.jpg' },
-      { id: 7, pkg: 'Package 07', name: 'KTM 790 Duke Beast', days: 90, price: 22000, daily: 2400, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/KTM_790_Duke.jpg/640px-KTM_790_Duke.jpg' },
-      { id: 8, pkg: 'Package 08', name: 'KTM 1290 Super Duke', days: 90, price: 29000, daily: 3700, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/KTM_1290_Super_Duke_R.jpg/640px-KTM_1290_Super_Duke_R.jpg' }
+      { id: 1, pkg: 'Package 01', name: 'KTM Duke 125 Starter', days: 30, price: 600, daily: 60, img: BIKE_IMG },
+      { id: 2, pkg: 'Package 02', name: 'KTM Duke 200 Edition', days: 45, price: 1200, daily: 125, img: BIKE_IMG },
+      { id: 3, pkg: 'Package 03', name: 'KTM RC 200 Sport', days: 70, price: 3000, daily: 333, img: BIKE_IMG },
+      { id: 4, pkg: 'Package 04', name: 'KTM Duke 250 Pro', days: 80, price: 6000, daily: 651, img: BIKE_IMG },
+      { id: 5, pkg: 'Package 05', name: 'KTM RC 390 Track', days: 90, price: 14000, daily: 1500, img: BIKE_IMG },
+      { id: 6, pkg: 'Package 06', name: 'KTM 390 Adventure', days: 90, price: 18000, daily: 1800, img: BIKE_IMG },
+      { id: 7, pkg: 'Package 07', name: 'KTM 790 Duke Beast', days: 90, price: 22000, daily: 2400, img: BIKE_IMG },
+      { id: 8, pkg: 'Package 08', name: 'KTM 1290 Super Duke', days: 90, price: 29000, daily: 3700, img: BIKE_IMG }
     ];
+
+    const DEFAULT_DB = {
+      users: [],
+      deposits: [],
+      withdraws: [],
+      purchasedProducts: [],
+      giftCodes: [{ code: 'KTM20', amount: 50, claims: {} }],
+      giftHistory: [],
+      transactions: []
+    };
 
     let currentLang = 'en';
     let wdMethod = 'Nagad';
     let currentAdminTab = 'dep';
+    let cloudCache = normalizeDB(JSON.parse(localStorage.getItem('ktm_db_v3') || 'null') || DEFAULT_DB);
+
+    function normalizeDB(raw) {
+      const r = raw && typeof raw === 'object' ? raw : {};
+      return {
+        users: Array.isArray(r.users) ? r.users : [],
+        deposits: Array.isArray(r.deposits) ? r.deposits : [],
+        withdraws: Array.isArray(r.withdraws) ? r.withdraws : [],
+        purchasedProducts: Array.isArray(r.purchasedProducts) ? r.purchasedProducts : [],
+        giftCodes: Array.isArray(r.giftCodes) && r.giftCodes.length ? r.giftCodes : DEFAULT_DB.giftCodes,
+        giftHistory: Array.isArray(r.giftHistory) ? r.giftHistory : [],
+        transactions: Array.isArray(r.transactions) ? r.transactions : []
+      };
+    }
 
     function todayKey() { return new Date().toISOString().slice(0, 10); }
 
-    function getDB() {
-      const def = {
-        users: [],
-        deposits: [],
-        withdraws: [],
-        purchasedProducts: [],
-        giftCodes: [{ code: 'KTM20', amount: 50, claims: {} }],
-        giftHistory: [],
-        transactions: []
-      };
-      const db = JSON.parse(localStorage.getItem('ktm_db_v3') || JSON.stringify(def));
-      db.purchasedProducts = db.purchasedProducts || [];
-      db.giftCodes = db.giftCodes || [{ code: 'KTM20', amount: 50, claims: {} }];
-      db.giftHistory = db.giftHistory || [];
-      db.transactions = db.transactions || [];
-      return db;
+    function getDB() { return cloudCache; }
+
+    function saveDB(db) {
+      cloudCache = normalizeDB(db);
+      localStorage.setItem('ktm_db_v3', JSON.stringify(cloudCache));
+      fetch(FB_DB_URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cloudCache)
+      }).catch(() => showToast('Cloud sync failed! Check Firebase Rules.'));
     }
-    function saveDB(db) { localStorage.setItem('ktm_db_v3', JSON.stringify(db)); }
+
+    async function syncFromFirebase() {
+      try {
+        const res = await fetch(FB_DB_URL + '?t=' + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          cloudCache = normalizeDB(data);
+          localStorage.setItem('ktm_db_v3', JSON.stringify(cloudCache));
+        } else if (data === null) {
+          saveDB(DEFAULT_DB);
+        }
+      } catch (_) {}
+    }
+
     function getSession() { return JSON.parse(localStorage.getItem('ktm_session_v3') || 'null'); }
 
     function addTx(db, userPhone, title, amount, type, status = 'Approved') {
@@ -865,7 +899,6 @@
       });
     }
 
-    // Auto-credit every 24 hours for active purchased products
     function process24hProductIncome() {
       const db = getDB();
       const now = Date.now();
@@ -880,7 +913,6 @@
             const totalGain = cyclesPossible * item.daily;
             item.claimedDays += cyclesPossible;
             item.lastCycleAt += cyclesPossible * DAY_MS;
-
             const u = db.users.find(x => x.phone === item.userPhone);
             if (u) {
               u.balance += totalGain;
@@ -903,8 +935,8 @@
       return `${h}h : ${m}m : ${s}s`;
     }
 
-    // 1. Splash -> Auth
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
+      await syncFromFirebase();
       const urlRef = new URLSearchParams(window.location.search).get('ref');
       if (urlRef) document.getElementById('signup-ref').value = urlRef;
 
@@ -927,13 +959,19 @@
       }, 100);
 
       renderProducts();
-      setInterval(() => {
-        if (getSession()) {
+      setInterval(async () => {
+        const isAdmin = document.getElementById('admin-screen').classList.contains('show');
+        const phone = getSession();
+        if (!isAdmin && !phone) return;
+        await syncFromFirebase();
+        if (isAdmin) {
+          renderAdmin();
+        } else if (phone) {
           process24hProductIncome();
           renderMyProductsTimers();
           renderUserData();
         }
-      }, 1000);
+      }, 3000);
     });
 
     function switchAuthTab(mode) {
@@ -943,9 +981,9 @@
       document.getElementById('form-signup').classList.toggle('active', mode === 'signup');
     }
 
-    // 2. Sign Up with Referral Count
-    function handleSignup(e) {
+    async function handleSignup(e) {
       e.preventDefault();
+      await syncFromFirebase();
       const name = document.getElementById('signup-name').value.trim();
       const phone = document.getElementById('signup-phone').value.trim();
       const pass = document.getElementById('signup-pass').value;
@@ -974,19 +1012,20 @@
       showToast('Account created!');
     }
 
-    // 3. Login (Admin OR Member)
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
       const userVal = document.getElementById('login-user').value.trim();
       const passVal = document.getElementById('login-pass').value;
 
       if (userVal.toLowerCase() === ADMIN_EMAIL && passVal === ADMIN_PASS) {
+        await syncFromFirebase();
         document.getElementById('auth-screen').classList.remove('show');
         document.getElementById('admin-screen').classList.add('show');
         renderAdmin();
         return;
       }
 
+      await syncFromFirebase();
       const db = getDB();
       const u = db.users.find(x => (x.phone === userVal || x.uid === userVal) && x.pass === passVal);
       if (!u) return showToast('Invalid phone/UID or password!');
@@ -1042,7 +1081,6 @@
       const base = window.location.origin + window.location.pathname;
       document.getElementById('my-ref-link').textContent = `${base}?ref=${u.refCode}`;
 
-      // Deposit History
       const myDeps = db.deposits.filter(d => d.userPhone === u.phone);
       document.getElementById('user-dep-history').innerHTML = myDeps.length ? myDeps.map(d => `
         <div class="hist-item">
@@ -1051,7 +1089,6 @@
         </div>
       `).join('') : `<div style="font-size:12px; color:#6b7280;">No deposit history yet.</div>`;
 
-      // Withdraw History
       const myWds = db.withdraws.filter(w => w.userPhone === u.phone);
       document.getElementById('user-wd-history').innerHTML = myWds.length ? myWds.map(w => `
         <div class="hist-item">
@@ -1060,7 +1097,6 @@
         </div>
       `).join('') : `<div style="font-size:12px; color:#6b7280;">No withdraw history yet.</div>`;
 
-      // Gift History
       const myGifts = db.giftHistory.filter(g => g.userPhone === u.phone);
       document.getElementById('gift-history-list').innerHTML = myGifts.length ? myGifts.map(g => `
         <div class="hist-item">
@@ -1069,7 +1105,6 @@
         </div>
       `).join('') : `<div style="font-size:12px; color:#6b7280;">You have not redeemed any gift codes yet.</div>`;
 
-      // All Transactions Tab
       const myTx = db.transactions.filter(t => t.userPhone === u.phone);
       document.getElementById('all-tx-list').innerHTML = myTx.length ? myTx.map(t => `
         <div class="hist-item">
@@ -1086,7 +1121,7 @@
       const makeCard = (p) => `
         <div class="p-card">
           <span class="p-pkg-tag">${p.pkg}</span>
-          <img class="p-img" src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/320x200/ff5500/ffffff?text=KTM+BIKE'" />
+          <img class="p-img" src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/320x200/ffffff/ff5500?text=KTM+DUKE'" />
           <div class="p-name">${p.name}</div>
           <div class="p-meta">${p.days} Days Service Package</div>
           <div class="p-bottom">
@@ -1099,7 +1134,8 @@
       document.getElementById('all-product-grid').innerHTML = KTM_PRODUCTS.map(makeCard).join('');
     }
 
-    function buyPlan(prodId) {
+    async function buyPlan(prodId) {
+      await syncFromFirebase();
       const prod = KTM_PRODUCTS.find(x => x.id === prodId);
       if (!prod) return;
       const db = getDB();
@@ -1109,20 +1145,13 @@
 
       u.balance -= prod.price;
       u.plans += 1;
-
       const now = Date.now();
       db.purchasedProducts.unshift({
         id: now + Math.random(),
-        userPhone: u.phone,
-        pkg: prod.pkg,
-        name: prod.name,
-        price: prod.price,
-        daily: prod.daily,
-        days: prod.days,
-        claimedDays: 0,
-        lastCycleAt: now
+        userPhone: u.phone, pkg: prod.pkg, name: prod.name,
+        price: prod.price, daily: prod.daily, days: prod.days,
+        claimedDays: 0, lastCycleAt: now
       });
-
       addTx(db, u.phone, `Bought ${prod.name}`, `-৳${prod.price}`, 'Package', 'Approved');
       saveDB(db);
       renderUserData();
@@ -1152,29 +1181,25 @@
               <span>${item.name} (${item.pkg})</span>
               <span style="color:var(--brand-red);">+৳${item.daily}/24h</span>
             </div>
-            <div style="font-size:12px; color:#6b7280; margin-top:4px;">
-              Progress: <b>${item.claimedDays} / ${item.days}</b> days credited
-            </div>
-            <div class="timer-badge">
-              ${finished ? 'Completed' : 'Next Auto Income In: ' + formatRemaining(remMs)}
-            </div>
+            <div style="font-size:12px; color:#6b7280; margin-top:4px;">Progress: <b>${item.claimedDays} / ${item.days}</b> days credited</div>
+            <div class="timer-badge">${finished ? 'Completed' : 'Next Auto Income In: ' + formatRemaining(remMs)}</div>
           </div>
         `;
       }).join('');
     }
 
-    // 4. Deposit & Withdraw
     function setDepAmt(amt, el) {
       document.getElementById('dep-amount').value = amt;
       document.querySelectorAll('#tab-deposit .amt-chip').forEach(c => c.classList.remove('active'));
       el.classList.add('active');
     }
 
-    function submitDeposit(e) {
+    async function submitDeposit(e) {
       e.preventDefault();
       const amt = Number(document.getElementById('dep-amount').value);
       if (amt < 600) return showToast('Minimum deposit is ৳600!');
       const trx = document.getElementById('dep-trx').value.trim();
+      await syncFromFirebase();
       const db = getDB();
       const u = db.users.find(x => x.phone === getSession());
       if (!u) return;
@@ -1195,10 +1220,11 @@
       document.getElementById('wd-num-lbl').textContent = `Your ${m} Account Number`;
     }
 
-    function submitWithdraw(e) {
+    async function submitWithdraw(e) {
       e.preventDefault();
       const num = document.getElementById('wd-number').value.trim();
       const amt = Number(document.getElementById('wd-amount').value);
+      await syncFromFirebase();
       const db = getDB();
       const u = db.users.find(x => x.phone === getSession());
       if (!u) return;
@@ -1214,10 +1240,10 @@
       showToast('Withdraw request sent to Admin!');
     }
 
-    // 5. Gift Code Redeem (Max 20 users per day)
-    function handleRedeemGift(e) {
+    async function handleRedeemGift(e) {
       e.preventDefault();
       const codeVal = document.getElementById('gift-code-inp').value.trim().toUpperCase();
+      await syncFromFirebase();
       const db = getDB();
       const u = db.users.find(x => x.phone === getSession());
       if (!u) return;
@@ -1243,18 +1269,17 @@
       showToast(`৳${gc.amount} added to your balance!`);
     }
 
-    // 6. Change Password (3 fields)
     function openPassModal() { document.getElementById('pass-modal').classList.add('show'); }
     function closePassModal() { document.getElementById('pass-modal').classList.remove('show'); }
 
-    function handleChangePassword(e) {
+    async function handleChangePassword(e) {
       e.preventDefault();
       const oldP = document.getElementById('old-pass-inp').value;
       const newP = document.getElementById('new-pass-inp').value;
       const confP = document.getElementById('confirm-pass-inp').value;
-
       if (newP !== confP) return showToast('New password and confirm password do not match!');
 
+      await syncFromFirebase();
       const db = getDB();
       const u = db.users.find(x => x.phone === getSession());
       if (!u) return;
@@ -1267,12 +1292,9 @@
       showToast('Password changed successfully!');
     }
 
-    // 7. Admin Panel Functions
     function switchAdminTab(t) {
       currentAdminTab = t;
-      ['dep', 'wd', 'users', 'gift'].forEach(k => {
-        document.getElementById('a-tab-' + k).classList.toggle('active', k === t);
-      });
+      ['dep', 'wd', 'users', 'gift'].forEach(k => document.getElementById('a-tab-' + k).classList.toggle('active', k === t));
       renderAdmin();
     }
 
@@ -1296,9 +1318,7 @@
               <span>${it.userName} (${it.userPhone})</span>
               <span>৳${it.amount}</span>
             </div>
-            <div style="font-size:12px; color:#555; margin-top:4px;">
-              Method: ${it.method} | ${currentAdminTab === 'dep' ? 'TrxID: ' + it.trx : 'Number: ' + it.number}
-            </div>
+            <div style="font-size:12px; color:#555; margin-top:4px;">Method: ${it.method} | ${currentAdminTab === 'dep' ? 'TrxID: ' + it.trx : 'Number: ' + it.number}</div>
             <div style="font-size:11px; color:#888;">Status: <b>${it.status}</b> • ${it.time}</div>
             ${it.status === 'Pending' ? `
               <div class="req-actions">
@@ -1318,12 +1338,8 @@
               <b>${u.name} (${u.uid})</b>
               <button class="btn-edit-sm" onclick="adminEditUser(${idx})">Edit Phone / Pass</button>
             </div>
-            <div style="font-size:12px; color:#374151; margin-top:6px;">
-              Phone: <b>${u.phone}</b> | Password: <b>${u.pass}</b>
-            </div>
-            <div style="font-size:11px; color:#6b7280; margin-top:2px;">
-              Balance: ৳${u.balance} | Ref Code: ${u.refCode} | Refs: ${u.refCount}
-            </div>
+            <div style="font-size:12px; color:#374151; margin-top:6px;">Phone: <b>${u.phone}</b> | Password: <b>${u.pass}</b></div>
+            <div style="font-size:11px; color:#6b7280; margin-top:2px;">Balance: ৳${u.balance} | Ref Code: ${u.refCode} | Refs: ${u.refCount}</div>
           </div>
         `).join('');
       } else if (currentAdminTab === 'gift') {
@@ -1332,14 +1348,10 @@
           const usedToday = (g.claims && g.claims[day]) ? g.claims[day].length : 0;
           return `
             <div class="req-card">
-              <div style="display:flex; justify-content:space-between; font-weight:800;">
-                <span>Code: ${g.code}</span>
-                <span>Reward: ৳${g.amount}</span>
-              </div>
+              <div style="display:flex; justify-content:space-between; font-weight:800;"><span>Code: ${g.code}</span><span>Reward: ৳${g.amount}</span></div>
               <div style="font-size:12px; color:#555; margin-top:4px;">Today Redeemed: <b>${usedToday} / 20</b> users</div>
             </div>`;
         }).join('');
-
         listEl.innerHTML = `
           <div class="req-card">
             <div style="font-weight:800; margin-bottom:8px;">Create Gift Code (Max 20 Users / Day)</div>
@@ -1354,7 +1366,8 @@
       }
     }
 
-    function adminEditUser(idx) {
+    async function adminEditUser(idx) {
+      await syncFromFirebase();
       const db = getDB();
       const u = db.users[idx];
       if (!u) return;
@@ -1377,11 +1390,12 @@
       showToast('User phone & password updated!');
     }
 
-    function adminCreateGift() {
+    async function adminCreateGift() {
       const code = document.getElementById('adm-gc-code').value.trim().toUpperCase();
       const amount = Number(document.getElementById('adm-gc-amt').value);
       if (!code || !amount || amount <= 0) return showToast('Enter valid code and amount!');
 
+      await syncFromFirebase();
       const db = getDB();
       if (db.giftCodes.find(x => x.code === code)) return showToast('Code already exists!');
 
@@ -1391,14 +1405,14 @@
       showToast('Gift code created!');
     }
 
-    function processReq(type, id, action) {
+    async function processReq(type, id, action) {
+      await syncFromFirebase();
       const db = getDB();
       const arr = type === 'dep' ? db.deposits : db.withdraws;
       const item = arr.find(x => x.id === id);
       if (!item || item.status !== 'Pending') return;
       item.status = action;
 
-      // Sync status in user transaction history
       const tx = db.transactions.find(t => t.id === id);
       if (tx) tx.status = action;
 
@@ -1406,7 +1420,6 @@
       if (type === 'dep' && action === 'Approved' && u) {
         u.balance += item.amount;
         u.deposits += item.amount;
-        // 3-Level Referral Commission: 25%, 3%, 1%
         const l1 = u.refBy ? db.users.find(x => x.refCode === u.refBy) : null;
         if (l1) {
           const c1 = Math.round(item.amount * 0.25);
@@ -1436,13 +1449,13 @@
       showToast(`${type.toUpperCase()} ${action}`);
     }
 
-    // 8. UI Helpers
-    function switchTab(tab) {
+    async function switchTab(tab) {
       document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + tab).classList.add('active');
       const nav = document.getElementById('nav-' + tab);
       if (nav) nav.classList.add('active');
+      await syncFromFirebase();
       process24hProductIncome();
       renderUserData();
       renderMyProductsTimers();
